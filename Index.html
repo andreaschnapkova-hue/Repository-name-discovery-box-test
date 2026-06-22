@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<!-- saved from url=(0258)file:///Users/andrea.schnapkova/Library/Application%20Support/Claude/local-agent-mode-sessions/9dc6afb3-0b81-41b9-bd68-6195d683467a/f64a070b-1bb7-4ba4-98d9-94c60453ecb9/local_426be2b5-256b-45e7-8465-8e95321e4413/outputs/discovery-box-v27-public-cdn-test.html -->
+<html lang="cs"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Můj discovery box</title>
+<style>
+@font-face{font-family:'Roboto';src:url('https://cdn.notinoimg.com/files/layout/webfonts/Regular/Roboto-Regular.woff2?v=659A8DEE04') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Roboto';src:url('https://cdn.notinoimg.com/files/layout/webfonts/Medium/Roboto-Medium.woff2?v=EE7E4A24DA') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Roboto';src:url('https://cdn.notinoimg.com/files/layout/webfonts/Bold/Roboto-Bold.woff2?v=BE54AC8B98') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --pink:#DC0069;--black:#000;--white:#fff;
+  --gh:#262626;--gb:#6B6F7E;--gm:#6B6B6B;--gl:#ABABAB;
+  --gbg:#F7F7F7;--gbdr:#E1E1E1;--ibg:#E7EAF4;--itx:#384679;--bdr:#EBEBEB;
+  --f:'Roboto',Arial,sans-serif;
+  --hh:52px;--cnh:58px;--nh:56px;
+  --sab:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{height:100%;background:#ccc}
+body{
+  font-family:var(--f);color:var(--gh);min-height:100%;background:#ccc;
+  display:flex;justify-content:center;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+#app{width:100%;max-width:430px;min-height:100vh;background:var(--white);position:relative;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.2)}
+
+/* ── HEADER ── */
+#hdr{position:sticky;top:0;z-index:80;background:var(--white);border-bottom:1px solid var(--bdr);display:flex;align-items:center;padding:0 12px;height:var(--hh);flex-shrink:0}
+.hdr-back{background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px;width:36px;flex-shrink:0}
+.hdr-back svg{width:20px;height:20px;stroke:var(--black);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr-title{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--black);letter-spacing:.01em;cursor:pointer}
+.hdr-spacer{width:36px;flex-shrink:0}
+
+/* ── CATEGORY TABS ── */
+#catNav{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;background:var(--white);border-bottom:1px solid var(--bdr);flex-shrink:0;position:sticky;top:var(--hh);z-index:79;padding:12px 16px;gap:8px;height:var(--cnh)}
+#catNav::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;padding:7px 15px;border:1.5px solid var(--gbdr);background:var(--white);font-family:var(--f);font-size:13px;font-weight:400;color:var(--gb);border-radius:0;cursor:pointer;white-space:nowrap;line-height:1.3;transition:border-color .15s,color .15s,font-weight .1s}
+.cat.on{border-color:var(--black);color:var(--black);font-weight:700}
+
+/* ── FILTER PILLS ROW ── */
+#fRow{display:flex;align-items:center;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;background:var(--white);border-bottom:1px solid var(--bdr);flex-shrink:0;position:sticky;top:calc(var(--hh) + var(--cnh));z-index:78;min-height:52px}
+#fRow::-webkit-scrollbar{display:none}
+.fpill{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:#F2F2F2;color:var(--gh);border:none;border-radius:20px;font-family:var(--f);font-size:13px;font-weight:400;cursor:pointer;white-space:nowrap;line-height:1.3;transition:background .15s,color .15s;user-select:none}
+.fpill--active{background:var(--gh);color:var(--white)}
+.fpill-x{display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;opacity:.8;margin-left:2px;width:16px;height:16px;cursor:pointer}
+
+/* ── MAX BANNER ── */
+#maxBanner{display:none;background:#1a1a1a;color:var(--white);padding:11px 16px;font-size:13px;font-weight:500;line-height:1.5;text-align:center;flex-shrink:0}
+#maxBanner.show{display:block}
+
+/* ── GRID ── */
+#grid{display:grid;grid-template-columns:repeat(2,1fr);background:var(--white);padding-bottom:calc(140px + var(--nh) + var(--sab));flex:1}
+
+/* ── PRODUCT CARD ── */
+.card{background:var(--white);display:flex;flex-direction:column;cursor:pointer;position:relative;border-right:none;border-bottom:1px solid #F0F0F0}
+.card:nth-child(2n){border-right:none}
+
+/* Image area — tall portrait, white bg, stable containment, no overflow */
+.cimg{position:relative;width:100%;aspect-ratio:2/3;overflow:hidden;background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cimg img.main-img{width:72%;height:88%;object-fit:contain;display:block;flex-shrink:0}
+
+/* Circular thumbnail — lower-left, slightly larger, not overlapping text */
+.cthumb{position:absolute;bottom:14px;left:10px;width:54px;height:54px;border-radius:50%;overflow:hidden;background:var(--white);border:1px solid #E0E0E0;pointer-events:none;z-index:2;flex-shrink:0}
+.cthumb img{width:100%;height:100%;object-fit:contain;display:block;padding:3px}
+
+/* Card body — centered text, airy spacing */
+.cbody{padding:12px 12px 4px;display:flex;flex-direction:column;gap:0;text-align:center}
+.cbrand{font-size:12px;font-weight:400;color:#999;line-height:1.4;letter-spacing:.01em}
+.cname{font-size:14px;font-weight:700;color:#111;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+.cvariant{font-size:12px;color:#999;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* CTA — taller outlined button, centered, no green */
+.ccta-wrap{padding:10px 12px 18px;margin-top:auto}
+.ccta{width:100%;padding:13px 8px;background:var(--white);color:var(--black);border:1.5px solid var(--black);font-family:var(--f);font-size:13px;font-weight:700;cursor:pointer;text-align:center;letter-spacing:.03em;line-height:1.3;transition:background .15s}
+.ccta:active{background:#F5F5F5}
+.ccta--sel{border:none!important;background:transparent;color:#666;font-weight:400;text-decoration:underline;text-underline-offset:3px;padding:13px 8px}
+.ccta--sel:active{opacity:.6}
+.ccta--dis{border-color:#E0E0E0;color:#C8C8C8;pointer-events:none;background:var(--white)}
+.card.dis{opacity:.40;pointer-events:none}
+
+/* ── EMPTY STATE ── */
+.empty{grid-column:1/-1;padding:52px 24px;text-align:center;background:var(--white);display:flex;flex-direction:column;align-items:center}
+.empty-ico{font-size:40px;margin-bottom:14px;opacity:.55}
+.empty-ttl{font-size:15px;font-weight:700;color:var(--gh);margin-bottom:8px}
+.empty-sub{font-size:13px;color:var(--gb);line-height:1.65;margin-bottom:24px;max-width:240px;text-align:center}
+.empty-btn{padding:12px 28px;background:var(--black);color:var(--white);border:none;font-family:var(--f);font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.02em}
+
+/* ── FAB ── */
+#fabWrap{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  height:calc(90px + var(--nh) + var(--sab));
+  pointer-events:none;z-index:150;
+}
+#fab{
+  position:absolute;
+  bottom:calc(var(--nh) + 16px + var(--sab));
+  right:16px;width:58px;height:58px;
+  background:var(--black);border:none;border-radius:50%;
+  cursor:pointer;pointer-events:all;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .15s;
+}
+#fab:active{transform:scale(.93)}
+#fab svg{width:26px;height:26px;stroke:var(--white);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab-badge{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--pink);color:var(--white);border-radius:50%;
+  min-width:20px;height:20px;padding:0 4px;
+  font-family:var(--f);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--white);transition:transform .2s;
+}
+.fab-badge.pop{transform:scale(1.4)}
+
+/* ── BACKDROP ── */
+#bd{display:none;position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:200}
+#bd.show{display:block}
+
+/* ── SHARED BOTTOM SHEET ── */
+.bsh{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(102%);width:100%;max-width:430px;background:var(--white);z-index:300;transition:transform .32s cubic-bezier(.4,0,.18,1);max-height:91vh;display:flex;flex-direction:column;box-shadow:0 -4px 32px rgba(0,0,0,.18)}
+.bsh.open{transform:translateX(-50%) translateY(0)}
+.bsh{padding-bottom:var(--sab)}
+.sh-handle{width:40px;height:4px;background:var(--gbdr);border-radius:2px;margin:10px auto 6px;flex-shrink:0}
+.sh-body{overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.sh-body::-webkit-scrollbar{width:3px}
+.sh-body::-webkit-scrollbar-thumb{background:var(--gbdr)}
+
+/* ── FILTER DRAWER COMPONENTS ── */
+.dr-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px 12px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.dr-hdr-title{font-size:15px;font-weight:700;color:var(--gh);line-height:1.2}
+.dr-reset{background:none;border:none;cursor:pointer;font-family:var(--f);font-size:14px;color:var(--gb);padding:4px 0;line-height:1}
+.dr-reset:active{color:var(--black)}
+.dr-item{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--bdr);cursor:pointer;user-select:none;line-height:1}
+.dr-item:active{background:var(--gbg)}
+.dr-item-label{font-size:15px;color:var(--gh);line-height:1.3}
+.dr-item.on .dr-item-label{font-weight:700}
+.dr-check{flex-shrink:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.dr-check svg{width:16px;height:16px;stroke:var(--black);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.dr-foot{border-top:1px solid var(--bdr);padding:12px 16px 16px;flex-shrink:0;background:var(--white)}
+.dr-chips{display:none;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dr-chip{display:inline-flex;align-items:center;gap:5px;background:var(--gbg);border:1px solid var(--gbdr);border-radius:4px;padding:5px 8px 5px 10px;font-size:13px;color:var(--gh);line-height:1.2}
+.dr-chip-x{font-size:15px;color:var(--gm);cursor:pointer;line-height:1;padding:1px 3px}
+.dr-cta{width:100%;padding:14px;background:var(--black);color:var(--white);border:none;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.02em;transition:opacity .15s}
+.dr-cta:active{opacity:.82}
+.dr-search-wrap{padding:10px 16px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.dr-search-inner{position:relative;display:flex;align-items:center}
+.dr-search-icon{position:absolute;left:11px;display:flex;pointer-events:none}
+.dr-search-icon svg{width:16px;height:16px;stroke:var(--gl);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dr-search-input{width:100%;padding:9px 12px 9px 34px;background:var(--gbg);border:1.5px solid transparent;border-radius:20px;font-family:var(--f);font-size:14px;color:var(--gh);outline:none;transition:border-color .15s}
+.dr-search-input:focus{border-color:var(--gbdr);background:var(--white)}
+.dr-search-input::placeholder{color:var(--gl)}
+.dr-alpha-hdr{padding:8px 16px 6px;font-size:12px;font-weight:700;color:var(--gh);background:var(--gbg);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:1}
+.dr-brand-item{display:flex;align-items:center;justify-content:space-between;padding:14px 36px 14px 16px;border-bottom:1px solid var(--bdr);cursor:pointer;user-select:none}
+.dr-brand-item:active{background:var(--gbg)}
+.dr-brand-item-label{font-size:14px;color:var(--gh);line-height:1.3}
+.dr-brand-item.on .dr-brand-item-label{font-weight:700}
+.dr-list-container{position:relative;flex:1;overflow:hidden;display:flex;flex-direction:column}
+.dr-alpha-idx{position:absolute;right:3px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:10;pointer-events:none}
+.dr-alpha-ltr{font-size:10px;color:var(--gb);padding:2px 4px;text-align:center;cursor:pointer;pointer-events:all;line-height:1.3}
+.dr-alpha-ltr:active{color:var(--pink);font-weight:700}
+.dr-search-empty{padding:40px 24px;text-align:center;font-size:13px;color:var(--gb);line-height:1.6}
+
+/* ── MINI PDP ── */
+/* ── MINI PDP (v33 improved) ── */
+.pdp-img-wrap{width:100%;height:200px;background:var(--white);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pdp-img-wrap img{width:64%;height:100%;display:block;object-fit:contain}
+.pdp-body{padding:16px;overflow-y:auto;flex:1}
+.pdp-cat{display:inline-block;background:var(--ibg);color:var(--itx);font-size:10px;font-weight:700;padding:3px 8px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.pdp-brand{font-size:12px;font-weight:500;color:#888;margin-bottom:3px;letter-spacing:.01em}
+.pdp-name{font-size:17px;font-weight:700;color:#111;line-height:1.3;margin-bottom:5px}
+.pdp-var{font-size:12.5px;color:#777;margin-bottom:0;line-height:1.45}
+.pdp-desc{font-size:13px;color:#666;line-height:1.65;padding-top:12px;margin-top:12px;border-top:1px solid var(--bdr)}
+.pdp-section{margin-top:15px;padding-top:15px;border-top:1px solid var(--bdr)}
+.pdp-section-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#999;margin-bottom:8px}
+.pdp-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pdp-chip{background:#F2F2F2;color:#444;font-size:12px;padding:5px 10px;border-radius:2px;font-weight:400;line-height:1.3}
+.pdp-chip--ing{background:var(--ibg);color:var(--itx);font-size:12px;padding:5px 10px;border-radius:2px;font-weight:500;line-height:1.3}
+.pdp-foot{padding:13px 16px 14px;border-top:1px solid var(--bdr);flex-shrink:0;background:var(--white)}
+.pdp-cta{width:100%;padding:14px;background:var(--black);color:var(--white);border:none;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.02em;line-height:1.3}
+.pdp-cta:active{background:#333}
+.pdp-cta.sel{background:#888;pointer-events:none}
+.pdp-cta.full{background:var(--gl);pointer-events:none}
+.pdp-desel{display:none;width:100%;text-align:center;margin-top:12px;font-size:13px;color:var(--gb);text-decoration:underline;cursor:pointer;border:none;background:none;font-family:var(--f);padding:2px 0;line-height:1.3}
+.pdp-desel.show{display:block}
+/* PDP header — center title, keep ✕ right-anchored, scoped so filter drawers are unaffected */
+#pdpSheet .dr-hdr{justify-content:center;position:relative}
+#pdpSheet .dr-hdr-title{flex:1;text-align:center}
+#pdpSheet #closePdp{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+
+/* ── SUMMARY MODAL ── */
+#summarySheet{max-height:92vh}
+.sum-hdr{display:flex;align-items:center;padding:13px 16px 12px;border-bottom:1px solid var(--bdr);flex-shrink:0}
+.sum-hdr-sp{width:28px;flex-shrink:0}
+.sum-hdr-title{flex:1;text-align:center;font-size:15px;font-weight:700;color:var(--gh)}
+.sum-hdr-close{background:none;border:none;cursor:pointer;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--gm);font-size:20px;flex-shrink:0;padding:0;line-height:1}
+.sum-intro{padding:14px 16px 13px;font-size:12px;color:var(--gb);line-height:1.6;border-bottom:1px solid var(--bdr)}
+.sum-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid var(--bdr)}
+.sum-thumb{width:50px;height:50px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--white);border:1px solid var(--bdr);margin-top:1px}
+.sum-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.sum-item-info{flex:1;min-width:0;padding-right:2px}
+.sum-item-name{font-size:13px;font-weight:700;color:var(--gh);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sum-item-var{font-size:12px;color:var(--gb);margin-top:3px;line-height:1.4}
+.sum-item-rm{background:none;border:none;cursor:pointer;flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--gm);font-size:16px;line-height:1;margin-top:-1px;transition:color .15s}
+.sum-item-rm:active{color:var(--black)}
+.sum-slot{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--bdr);cursor:pointer}
+.sum-slot:active{background:var(--gbg)}
+.sum-slot-circle{width:50px;height:50px;flex-shrink:0;border-radius:50%;border:1.5px dashed var(--gbdr);display:flex;align-items:center;justify-content:center;color:var(--gl);font-size:22px;line-height:1;font-weight:300}
+.sum-slot-label{font-size:13px;color:var(--gh);line-height:1.3}
+.sum-empty{padding:36px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sum-empty-ico{font-size:36px;margin-bottom:12px;opacity:.5}
+.sum-empty-txt{font-size:13px;color:var(--gb);line-height:1.6;max-width:220px}
+.sum-note{display:flex;align-items:flex-start;gap:7px;padding:12px 16px 14px;font-size:12px;color:var(--gb);line-height:1.5;border-bottom:1px solid var(--bdr)}
+.sum-note svg{flex-shrink:0;width:14px;height:14px;margin-top:1px;stroke:var(--gl);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sum-foot{padding:14px 16px 16px;border-top:1px solid var(--bdr);background:var(--white);flex-shrink:0}
+.sum-warn{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--pink);font-weight:500;margin-bottom:12px;line-height:1.4}
+.sum-warn svg{flex-shrink:0;width:15px;height:15px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sum-price{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.sum-price-lbl{font-size:14px;font-weight:700;color:var(--gh)}
+.sum-price-val{font-size:15px;font-weight:700;color:var(--gh)}
+.sum-cta{width:100%;padding:16px;background:var(--black);color:var(--white);border:none;font-family:var(--f);font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:opacity .15s;line-height:1.3}
+.sum-cta:active{opacity:.82}
+
+/* ── SEARCH (Pleť only) ── */
+#searchWrap{padding:8px 16px 2px;background:var(--white);display:none}
+#searchWrap.visible{display:block}
+.sw-inner{position:relative;display:flex;align-items:center}
+.sw-icon{position:absolute;left:12px;display:flex;pointer-events:none}
+.sw-icon svg{width:16px;height:16px;stroke:var(--gl);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#searchInput{width:100%;padding:10px 36px 10px 36px;background:var(--gbg);border:1.5px solid transparent;border-radius:20px;font-family:var(--f);font-size:14px;color:var(--gh);outline:none;transition:border-color .15s;box-sizing:border-box}
+#searchInput:focus{border-color:var(--gbdr);background:var(--white)}
+#searchInput::placeholder{color:var(--gl)}
+#searchClear{position:absolute;right:12px;display:none;background:none;border:none;cursor:pointer;color:var(--gl);font-size:16px;line-height:1;padding:4px;align-items:center;justify-content:center}
+#searchClear.visible{display:flex}
+#searchClear:active{color:var(--black)}
+#toast{position:fixed;top:calc(var(--hh) + 8px);left:50%;transform:translateX(-50%) translateY(-80px);max-width:400px;width:calc(100% - 32px);background:var(--black);color:var(--white);padding:11px 16px;font-size:13px;font-weight:500;z-index:400;transition:transform .3s cubic-bezier(.4,0,.2,1);text-align:center;letter-spacing:.01em;box-shadow:0 4px 16px rgba(0,0,0,.25);line-height:1.4}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── BOTTOM NAV ── */
+#bottomNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:calc(var(--nh) + var(--sab));background:var(--white);border-top:1px solid var(--bdr);display:flex;align-items:stretch;z-index:100;padding-bottom:var(--sab);pointer-events:none}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:none;position:relative;gap:2px;padding:0 2px}
+.bnav-n{width:26px;height:26px;background:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:13px;font-weight:700;font-family:var(--f);line-height:1}
+.bnav-icon{display:flex;align-items:center;justify-content:center}
+.bnav-icon svg{width:22px;height:22px;stroke:var(--black);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bnav-badge{position:absolute;top:4px;right:calc(50% - 24px);background:var(--pink);color:var(--white);border-radius:10px;min-width:18px;height:18px;padding:0 4px;font-family:var(--f);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--white)}
+
+/* ── CARD: detail intent test (v32) ── */
+.cimg-wrap{cursor:pointer}
+.cbrand,.cname{cursor:pointer;transition:color .12s}
+.cbrand:hover,.cname:hover{color:#111}
+.cdetail-wrap{padding:2px 12px 10px;text-align:center}
+.cdetail{background:none;border:none;font-family:var(--f);font-size:12.5px;font-weight:500;color:#555;cursor:pointer;padding:7px 10px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ccc;letter-spacing:.01em;line-height:1.4}
+.cdetail:active{color:#222;text-decoration-color:#888}
+/* ── CLASSIC PD PLACEHOLDER ── */
+#classicPdSheet{z-index:290}
+.cpd-inner{padding:32px 24px 48px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.cpd-label{font-size:11px;font-weight:500;letter-spacing:.12em;color:#bbb;text-transform:uppercase}
+.cpd-title{font-size:16px;font-weight:700;color:#111;line-height:1.35}
+.cpd-note{font-size:13px;color:#888;line-height:1.6;max-width:300px}
+.cpd-back{margin-top:8px;padding:14px 32px;background:#111;color:#fff;border:none;font-family:var(--f);font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.03em}
+.cpd-back:active{background:#333}
+
+/* ── MINI PDP rich content (v34) ── */
+.pdp-concern{background:#F6F6F6;border-left:3px solid #C8C8C8;margin:14px 0 0;padding:12px}
+.pdp-concern-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#999;margin-bottom:5px}
+.pdp-concern-title{font-size:15px;font-weight:700;color:#1A1A1A;line-height:1.35}
+.pdp-why{margin-top:15px}
+.pdp-why-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#999;margin-bottom:6px}
+.pdp-why-text{font-size:13px;color:#444;line-height:1.6}
+.pdp-verify{margin-top:12px;padding:10px 12px;background:#F6F6F6;border-radius:2px}
+.pdp-verify-lbl{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#999;margin-bottom:5px}
+.pdp-verify-text{font-size:13px;color:#555;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hdr">
+    <button class="hdr-back" id="hdrBack" aria-label="Zpět"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="hdr-title">Můj discovery box</span>
+    <div class="hdr-spacer"></div>
+  </div>
+  <div id="catNav"><button class="cat" data-cat="parfemy">Parfémy</button><button class="cat on" data-cat="plet">Pleť</button><button class="cat" data-cat="vlasy">Vlasy</button><button class="cat" data-cat="liceni">Líčení</button><button class="cat" data-cat="telo">Tělo</button></div>
+  <div id="fRow"><button class="fpill" data-pill-open="znacka">Značka</button><button class="fpill" data-pill-open="razeni">Řazení</button><button class="fpill" data-pill-open="podkat">Podkategorie</button><button class="fpill" data-pill-open="typpleti">Typ pleti</button><button class="fpill" data-pill-open="prokoho">Pro koho?</button></div>
+  <div id="searchWrap" class="visible">
+    <div class="sw-inner">
+      <span class="sw-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="22" y2="22"></line></svg></span>
+      <input id="searchInput" type="search" placeholder="Hledat produkt nebo typ pleti…" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button id="searchClear" aria-label="Zrušit hledání" class="">✕</button>
+    </div>
+  </div>
+  <div id="maxBanner">Není možné přidat další vzorek. Maximální počet vzorků je 5&nbsp;kusů na jeden box.</div>
+  <div id="grid"><div class="card" data-pid="pl1">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl1"><img class="main-img" src="./Prototyp na testování_files/4936968887765_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" lancome="" 4936968887765_01-o.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/4936968887734_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" lancome="" 4936968887734_01-o.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Lancôme</span>
+        <span class="cname">Rénergie Collagen+ Lift-Xtend Cream</span>
+        <span class="cvariant">pleťový krém s kolagenem · 1 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl1">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl2">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl2"><img class="main-img" src="./Prototyp na testování_files/8809913831655_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" skin1004="" 8809913831655_01-o.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/8809913830481_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" skin1004="" 8809913830481_01-o.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">SKIN1004</span>
+        <span class="cname">Madagascar Centella Light Cleansing Oil</span>
+        <span class="cvariant">čisticí a odličovací olej se zklidňujícím účinkem · 2 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl2">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl3">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl3"><img class="main-img" src="./Prototyp na testování_files/8809255780406_01-o__190523.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" erborian="" 8809255780406_01-o__190523.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/8809255780260_01-o__160701.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" erborian="" 8809255780260_01-o__160701.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Erborian</span>
+        <span class="cname">CC Crème Centella Asiatica</span>
+        <span class="cvariant">rozjasňující krém pro jednotný tón pleti SPF 25 malé balení · odstín Clair 1.5 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl3">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl4">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl4"><img class="main-img" src="./Prototyp na testování_files/2800018725418_01-o__230518.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" uriage="" 2800018725418_01-o__230518.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/3661434009525_01-o__230412.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" uriage="" 3661434009525_01-o__230412.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Uriage</span>
+        <span class="cname">Eau Thermale Serum</span>
+        <span class="cvariant">intenzivní hydratační sérum s kyselinou hyaluronovou · 1 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl4">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl5">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl5"><img class="main-img" src="./Prototyp na testování_files/8803348050735_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" frudia="" 8803348050735_01-o.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/8803348039938_01-o__210629.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" frudia="" 8803348039938_01-o__210629.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Frudia</span>
+        <span class="cname">Sun Ultra UV Shield</span>
+        <span class="cvariant">hydratační krém na opalování SPF 50+ · 2 g</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl5">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl6">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl6"><img class="main-img" src="./Prototyp na testování_files/8800256119431_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" medicube="" 8800256119431_01-o.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/8800289461071_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" medicube="" 8800289461071_01-o.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Medicube</span>
+        <span class="cname">PDRN Pink Collagen Capsule Cream</span>
+        <span class="cvariant">hydratační pleťový krém se zpevňujícím účinkem · 4.5 g</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl6">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl7">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl7"><img class="main-img" src="./Prototyp na testování_files/8809844993897_01-o__231027.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" dr_jart="" 8809844993897_01-o__231027.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/8809844993101_01-o__230925.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" dr_jart="" 8809844993101_01-o__230925.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Dr. Jart+</span>
+        <span class="cname">Ceramidin™ Skin Barrier Moisturizing Cream</span>
+        <span class="cvariant">hydratační krém s ceramidy · 1,5 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl7">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl8">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl8"><img class="main-img" src="./Prototyp na testování_files/3605970276478_01__220325.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" kiehls="" 3605970276478_01__220325.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/3605970360757_01-o__230228.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" kiehls="" 3605970360757_01-o__230228.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Kiehl's</span>
+        <span class="cname">Ultra Facial Cream</span>
+        <span class="cvariant">hydratační krém na obličej 24h · 3 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl8">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl9">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl9"><img class="main-img" src="./Prototyp na testování_files/8809647391067_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" some_by_mi="" 8809647391067_01-o.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/8809326334224_01-o__240531.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" some_by_mi="" 8809326334224_01-o__240531.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Some By Mi</span>
+        <span class="cname">AHA∙BHA∙PHA 30 Days Miracle Cream</span>
+        <span class="cvariant">multiaktivní krém se zklidňujícím účinkem · 1.5 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl9">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl10">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl10"><img class="main-img" src="./Prototyp na testování_files/887167581159_01-o__220919.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" estee-lauder="" 887167581159_01-o__220919.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/027131799047_01-oo__130904.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" estee-lauder="" 027131799047_01-oo__130904.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Estée Lauder</span>
+        <span class="cname">DayWear Multi-Protection Anti-Oxidant Sheer Tint Release Moisturizer SPF 15</span>
+        <span class="cvariant">tónovací hydratační krém pro všechny typy pleti · SPF 15 1,5 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl10">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl11">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl11"><img class="main-img" src="./Prototyp na testování_files/716170255019_01-o__210922.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" bobbi-brown="" 716170255019_01-o__210922.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/716170027456_01-o__200811.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" bobbi-brown="" 716170027456_01-o__200811.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">Bobbi Brown</span>
+        <span class="cname">Vitamin Enriched Face Base</span>
+        <span class="cvariant">vitamínová báze pod make-up · 1.5 ml</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl11">Přidat vzorek</button>
+      </div>
+    </div><div class="card" data-pid="pl12">
+      <div class="cimg" data-act="open-classic-pd" data-pid="pl12"><img class="main-img" src="./Prototyp na testování_files/8809928134369_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" list_2k="" tirtir="" 8809928134369_01-o.jpg"}"=""><div class="cthumb"><img src="./Prototyp na testování_files/8809928134352_01-o.jpg" alt="" loading="lazy" onerror="if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src=" https:="" cdn.dev.notino.app="" order_2k="" tirtir="" 8809928134352_01-o.jpg"}"=""></div></div>
+      <div class="cbody">
+        <span class="cbrand">TIRTIR</span>
+        <span class="cname">Hydro Boost Enzyme Powder Wash</span>
+        <span class="cvariant">enzymový peelingový pudr pro rozjasnění a vyhlazení pleti · 1 g</span>
+      </div>
+      <div class="ccta-wrap">
+        <button class="ccta" data-act="select" data-pid="pl12">Přidat vzorek</button>
+      </div>
+    </div></div>
+</div>
+
+<!-- FAB -->
+<div id="fabWrap">
+  <button id="fab" aria-label="Otevřít můj discovery box">
+    <svg viewBox="0 0 24 24"><path d="M5.5 1.5 L6.2 3.9 L8.5 4.6 L6.2 5.3 L5.5 7.7 L4.8 5.3 L2.5 4.6 L4.8 3.9 Z"></path><line x1="14.5" y1="2" x2="14.5" y2="5.5"></line><line x1="12.75" y1="3.75" x2="16.25" y2="3.75"></line><path d="M19.5 2 L21 3.5 L19.5 5 L18 3.5 Z"></path><path d="M3 21.5 L3 11 L14 11 L21 8.5 L21 19 L14 21.5 Z"></path><line x1="14" y1="11" x2="14" y2="21.5"></line><path d="M3 11 L10.5 8.5 L21 8.5"></path></svg>
+    <span class="fab-badge" id="fabBadge">0</span>
+  </button>
+</div>
+
+<!-- Classic PD placeholder – v32 intent test -->
+<div class="bsh" id="classicPdSheet">
+  <div class="dr-hdr">
+    <button class="dr-close" id="closeClassicPd" aria-label="Zpět">✕</button>
+    <span class="dr-hdr-title" id="classicPdSheetTitle">Produktový detail</span>
+    <div style="width:32px"></div>
+  </div>
+  <div class="cpd-inner">
+    <div class="cpd-label">Prototyp – placeholder</div>
+    <div class="cpd-title" id="classicPdName"></div>
+    <div class="cpd-note" id="classicPdNote"></div>
+    <button class="cpd-back" id="classicPdBack">Zpět do Discovery boxu</button>
+  </div>
+</div>
+<div id="bd" class=""></div>
+
+<!-- FILTER DRAWER: ZNAČKA -->
+<div class="bsh" id="drZnacka">
+  <div class="sh-handle"></div>
+  <div class="dr-hdr">
+    <span class="dr-hdr-title">Značka</span>
+    <button class="dr-reset" id="drZnackaReset">Obnovit</button>
+  </div>
+  <div class="dr-search-wrap">
+    <div class="dr-search-inner">
+      <span class="dr-search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+      <input class="dr-search-input" id="drZnackaSearch" type="search" placeholder="Hledat" autocomplete="off">
+    </div>
+  </div>
+  <div class="dr-list-container">
+    <div class="sh-body" id="drZnackaList"></div>
+    <div class="dr-alpha-idx" id="drZnackaIdx"></div>
+  </div>
+  <div class="dr-foot">
+    <button class="dr-cta" id="drZnackaApply">Použít</button>
+  </div>
+</div>
+
+<!-- FILTER DRAWER: PRO KOHO? -->
+<div class="bsh" id="drProkoho">
+  <div class="sh-handle"></div>
+  <div class="dr-hdr">
+    <span class="dr-hdr-title">Pro koho?</span>
+    <button class="dr-reset" id="drProkohoReset">Obnovit</button>
+  </div>
+  <div class="sh-body" id="drProkohoList"></div>
+  <div class="dr-foot">
+    <div class="dr-chips" id="drProkohoChips"></div>
+    <button class="dr-cta" id="drProkohoApply">Použít</button>
+  </div>
+</div>
+
+<!-- FILTER DRAWER: ŘAZENÍ -->
+<div class="bsh" id="drRazeni">
+  <div class="sh-handle"></div>
+  <div class="dr-hdr">
+    <span class="dr-hdr-title">Řazení</span>
+    <button class="dr-reset" id="drRazeniReset">Obnovit</button>
+  </div>
+  <div class="sh-body" id="drRazeniList"></div>
+</div>
+
+<!-- FILTER DRAWER: PODKATEGORIE -->
+<div class="bsh" id="drPodkat">
+  <div class="sh-handle"></div>
+  <div class="dr-hdr">
+    <span class="dr-hdr-title">Podkategorie</span>
+    <button class="dr-reset" id="drPodkatReset">Obnovit</button>
+  </div>
+  <div class="sh-body" id="drPodkatList"><div class="dr-item on" data-dr-podkat="tvar">
+      <span class="dr-item-label">Tvář (18)</span>
+      <div class="dr-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+    </div><div class="dr-item" data-dr-podkat="oci">
+      <span class="dr-item-label">Oči (10)</span>
+      <div class="dr-check"></div>
+    </div><div class="dr-item" data-dr-podkat="rty">
+      <span class="dr-item-label">Rty (5)</span>
+      <div class="dr-check"></div>
+    </div></div>
+  <div class="dr-foot">
+    <div class="dr-chips" id="drPodkatChips" style="display: flex;"><span class="dr-chip">Tvář<span class="dr-chip-x" data-rm-podkat="tvar">✕</span></span></div>
+    <button class="dr-cta" id="drPodkatApply">Použít</button>
+  </div>
+</div>
+
+<!-- FILTER DRAWER: TYP PLETI (Pleť only) -->
+<div class="bsh" id="drTypPleti">
+  <div class="sh-handle"></div>
+  <div class="dr-hdr">
+    <span class="dr-hdr-title">Typ pleti</span>
+    <button class="dr-reset" id="drTypPletiReset">Obnovit</button>
+  </div>
+  <div class="sh-body" id="drTypPletiList"></div>
+  <div class="dr-foot">
+    <div class="dr-chips" id="drTypPletiChips"></div>
+    <button class="dr-cta" id="drTypPletiApply">Použít</button>
+  </div>
+</div>
+
+<!-- MINI PDP SHEET -->
+<div class="bsh" id="pdpSheet">
+  <div class="sh-handle"></div>
+  <div class="dr-hdr">
+    <span class="dr-hdr-title" id="pdpSheetTitle">Detail vzorku</span>
+    <button class="dr-reset" id="closePdp" style="color:var(--gm);font-size:19px;line-height:1">✕</button>
+  </div>
+  <div class="sh-body">
+    <div class="pdp-img-wrap" id="pdpImg"></div>
+    <div class="pdp-body" id="pdpBody"></div>
+  </div>
+  <div class="pdp-foot">
+    <button class="pdp-cta" id="pdpCta">Přidat vzorek</button>
+    <button class="pdp-desel" id="pdpDesel">Odebrat</button>
+  </div>
+</div>
+
+<!-- SUMMARY MODAL -->
+<div class="bsh" id="summarySheet">
+  <div class="sh-handle"></div>
+  <div class="sum-hdr"><div class="sum-hdr-sp"></div><span class="sum-hdr-title">Můj discovery box</span><button class="sum-hdr-close" id="closeSummary">✕</button></div>
+  <div class="sh-body" id="sumBody">
+    <div class="sum-intro">Naklikejte si 5 vzorků do vlastního balíčku a vyzkoušejte parfémy a kosmetiku, které neznáte.</div>
+    <div id="sumItems"><div class="sum-empty">
+      <div class="sum-empty-ico">📦</div>
+      <div class="sum-empty-txt">Zatím nemáš žádné vzorky.<br>Přidej si až 5 vzorků z nabídky.</div>
+    </div><div class="sum-slot" data-close-sum="1">
+      <div class="sum-slot-circle">+</div>
+      <span class="sum-slot-label">Vyberte 1. vzorek</span>
+    </div><div class="sum-slot" data-close-sum="1">
+      <div class="sum-slot-circle">+</div>
+      <span class="sum-slot-label">Vyberte 2. vzorek</span>
+    </div><div class="sum-slot" data-close-sum="1">
+      <div class="sum-slot-circle">+</div>
+      <span class="sum-slot-label">Vyberte 3. vzorek</span>
+    </div><div class="sum-slot" data-close-sum="1">
+      <div class="sum-slot-circle">+</div>
+      <span class="sum-slot-label">Vyberte 4. vzorek</span>
+    </div><div class="sum-slot" data-close-sum="1">
+      <div class="sum-slot-circle">+</div>
+      <span class="sum-slot-label">Vyberte 5. vzorek</span>
+    </div></div>
+    <div class="sum-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>Reklamovat je možné pouze celý balíček</div>
+  </div>
+  <div class="sum-foot">
+    <div class="sum-warn"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>Výběr není uložen</div>
+    <div class="sum-price"><span class="sum-price-lbl">Celkem:</span><span class="sum-price-val">150&nbsp;Kč</span></div>
+    <button class="sum-cta" id="sumCtaBtn">Vložit do košíku</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<!-- BOTTOM NAVIGATION – static visual chrome only, non-interactive -->
+<nav id="bottomNav" aria-hidden="true">
+  <div class="bnav-item">
+    <span class="bnav-n">N</span>
+  </div>
+  <div class="bnav-item">
+    <span class="bnav-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><circle cx="17" cy="18" r="2.5"></circle><line x1="4" y1="18" x2="14.5" y2="18"></line></svg></span>
+  </div>
+  <div class="bnav-item">
+    <span class="bnav-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span>
+    <span class="bnav-badge">1</span>
+  </div>
+  <div class="bnav-item">
+    <span class="bnav-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></span>
+    <span class="bnav-badge">73</span>
+  </div>
+  <div class="bnav-item">
+    <span class="bnav-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+  </div>
+</nav>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   KONFIGURACE
+   ═══════════════════════════════════════════════════ */
+
+const MAX = 5;
+const SORT_DEFAULT = 0;
+
+/* ── SVG PLACEHOLDERS – shown when CDN images fail to load ── */
+const VIAL_PH='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCAxODAiPgogIDxyZWN0IHg9IjI3IiB5PSIyIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiByeD0iMS41IiBmaWxsPSIjQzhDOENFIi8+CiAgPHJlY3QgeD0iMjQiIHk9IjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSI2IiByeD0iMSIgZmlsbD0iI0RBREFERSIvPgogIDxyZWN0IHg9IjE3IiB5PSIxNCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjMiIHJ4PSIwLjUiIGZpbGw9IiNDOEM4Q0UiLz4KICA8cmVjdCB4PSIxNiIgeT0iMTciIHdpZHRoPSIyOCIgaGVpZ2h0PSIxNDIiIHJ4PSI0IiBmaWxsPSIjRjRGNEY4IiBzdHJva2U9IiNFMEUwRTgiIHN0cm9rZS13aWR0aD0iMSIvPgogIDxyZWN0IHg9IjE3IiB5PSIxNyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0iI0U4RThFRSIvPgogIDxyZWN0IHg9IjE5IiB5PSI1MiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjY4IiBmaWxsPSJ3aGl0ZSIgZmlsbC1vcGFjaXR5PSIwLjg1Ii8+CiAgPGxpbmUgeDE9IjIyIiB5MT0iNjIiIHgyPSIzOCIgeTI9IjYyIiBzdHJva2U9IiNEMEQwREMiIHN0cm9rZS13aWR0aD0iMC44Ii8+CiAgPGxpbmUgeDE9IjIyIiB5MT0iNzAiIHgyPSIzOCIgeTI9IjcwIiBzdHJva2U9IiNEMEQwREMiIHN0cm9rZS13aWR0aD0iMC42Ii8+CiAgPGxpbmUgeDE9IjIyIiB5MT0iNzgiIHgyPSIzOCIgeTI9Ijc4IiBzdHJva2U9IiNEMEQwREMiIHN0cm9rZS13aWR0aD0iMC42Ii8+CiAgPGxpbmUgeDE9IjIyIiB5MT0iODYiIHgyPSIzOCIgeTI9Ijg2IiBzdHJva2U9IiNEMEQwREMiIHN0cm9rZS13aWR0aD0iMC42Ii8+CiAgPGxpbmUgeDE9IjIyIiB5MT0iOTQiIHgyPSIzOCIgeTI9Ijk0IiBzdHJva2U9IiNEMEQwREMiIHN0cm9rZS13aWR0aD0iMC42Ii8+CiAgPGxpbmUgeDE9IjIyIiB5MT0iMTAyIiB4Mj0iMzgiIHkyPSIxMDIiIHN0cm9rZT0iI0QwRDBEQyIgc3Ryb2tlLXdpZHRoPSIwLjYiLz4KPC9zdmc+';
+
+/* ── KATEGORIE ── */
+const CATS = [
+  { id: 'parfemy', label: 'Parfémy',      count: 321 },
+  { id: 'plet',   label: 'Pleť',          count: 255 },
+  { id: 'vlasy',  label: 'Vlasy',         count: 124 },
+  { id: 'liceni', label: 'Líčení',        count: 33  },
+  { id: 'telo',   label: 'Tělo',          count: 30  },
+];
+
+/* ── ŘAZENÍ (shodné pro všechny kategorie) ── */
+const SORT_OPTS = [
+  { value: 0, label: 'Nejrelevantnější' },
+  { value: 1, label: 'Od nejlevnějších' },
+  { value: 2, label: 'Od nejdražších'   },
+  { value: 3, label: 'Nejprodávanější'  },
+  { value: 7, label: 'Nejlépe hodnocené'},
+  { value: 8, label: 'Nejnovější'       },
+];
+
+/* ── KATEGORIOVÉ FILTRY ── */
+const CAT_PODKAT = {
+  parfemy: [
+    { value: 'damske',     label: 'Dámské',            count: 134 },
+    { value: 'panske',     label: 'Pánské',            count: 104 },
+    { value: 'unisex',     label: 'Unisex',            count: 42  },
+  ],
+  plet: [
+    { value: 'pece-o-plet',label: 'Péče o pleť',       count: 142 },
+    { value: 'odliceni',   label: 'Odličování',         count: 68  },
+    { value: 'masky',      label: 'Masky na obličej',   count: 25  },
+    { value: 'ocni-okolí', label: 'Oční okolí',         count: 20  },
+  ],
+  vlasy: [
+    { value: 'sampony',     label: 'Šampony',           count: 45  },
+    { value: 'kondicionery',label: 'Kondicionéry a balzámy', count: 32 },
+    { value: 'masky',       label: 'Masky na vlasy',    count: 22  },
+    { value: 'oleje',       label: 'Oleje na vlasy',    count: 15  },
+    { value: 'bezoplach',   label: 'Bezoplachová péče', count: 10  },
+  ],
+  liceni: [
+    { value: 'tvar', label: 'Tvář', count: 18 },
+    { value: 'oci',  label: 'Oči',  count: 10 },
+    { value: 'rty',  label: 'Rty',  count: 5  },
+  ],
+  telo: [],
+};
+
+const CAT_PROKOHO = {
+  parfemy: [
+    { value: 'zeny',   label: 'pro ženy', count: 134 },
+    { value: 'muze',   label: 'pro muže', count: 104 },
+    { value: 'unisex', label: 'unisex',   count: 42  },
+  ],
+  plet: [
+    { value: 'zeny',   label: 'pro ženy', count: 198 },
+    { value: 'muze',   label: 'pro muže', count: 25  },
+    { value: 'unisex', label: 'unisex',   count: 20  },
+    { value: 'deti',   label: 'pro děti', count: 12  },
+  ],
+  vlasy: [
+    { value: 'zeny',   label: 'pro ženy', count: 89  },
+    { value: 'muze',   label: 'pro muže', count: 22  },
+    { value: 'unisex', label: 'unisex',   count: 13  },
+  ],
+  liceni: [
+    { value: 'zeny',   label: 'pro ženy', count: 33  },
+  ],
+  telo: [],
+};
+
+const CAT_BRANDS = {
+  parfemy: ['Armani','Calvin Klein','CAROLINA HERRERA','I/ME','Jean Paul Gaultier','Lancôme','Lanvin','Prada','Rabanne','Yves Saint Laurent'].sort((a,b)=>a.localeCompare(b,'cs')),
+  plet:    ['Avène','CeraVe','Dr. Jart+','Erborian','Estée Lauder','Frudia','Kiehl\'s','KORIKA','La Roche-Posay','Lancôme','L\'Oréal Paris','Neutrogena','Nobilis Tilia','SKIN1004','Some By Mi','TIRTIR','Uriage','Vichy','WHAMISA'].sort((a,b)=>a.localeCompare(b,'cs')),
+  vlasy:   ['Kérastase','L\'Oréal Professionnel','Matrix','Redken'].sort((a,b)=>a.localeCompare(b,'cs')),
+  liceni:  ['Bobbi Brown','espoir','Estée Lauder','GOSH COPENHAGEN','Lancôme','Lirene','MAC Cosmetics','Shiseido'].sort((a,b)=>a.localeCompare(b,'cs')),
+  telo:    [],
+};
+
+const CAT_SKINTYPES = [
+  { value:'suchá',    label:'Suchá' },
+  { value:'normální', label:'Normální' },
+  { value:'citlivá',  label:'Citlivá' },
+  { value:'mastná',   label:'Mastná' },
+  { value:'smíšená',  label:'Smíšená' },
+];
+
+/* ═══════════════════════════════════════════════════
+   PRODUKTY – reálná data z JSON exportů
+   ═══════════════════════════════════════════════════ */
+
+const PRODUCTS = {
+  /* ═══════════════════════════════════════════════════
+     Source: real listing JSON exports (v27-public-cdn-test)
+     imageUrl/imageUrl2/masterImageUrl: cdn.notinoimg.com (public CDN)
+     devImageUrl/devImageUrl2/devMasterImageUrl: cdn.dev.notino.app (fallback)
+     parfemy: 36_REAL_LISTING_DATA.json
+     plet: 38_REAL_LISTING_DATA_PLET.json
+     vlasy: 39_REAL_LISTING_DATA_VLASY.json
+     liceni: 40_REAL_LISTING_DATA_LICENI.json
+     All image URLs: cdn.dev.notino.app — VIAL_PH fallback active
+     ═══════════════════════════════════════════════════ */
+  telo: [],
+
+  parfemy: [
+    { id:'p1', brand:'Calvin Klein', name:'Eternity For Women',
+      annotation:'parfémovaná voda pro ženy', volume:'1.2 ml',
+      forWho:'zeny', subcategory:'damske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/calvin-klein/3607348036547_01-o__220713.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/calvin-klein/3607348036547_01-o__220713.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/calvin-klein/3607348036547_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/calvin-klein/3607348036547_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/calvin-klein/088300101405_01-o__220117.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/calvin-klein/088300101405_01-o__220117.jpg',
+      productCode:'VZRCAKW_VEDP12',
+      eanCode:'3607348036547',
+      masterUrl:'https://cz.dev.notino.app/calvin-klein/eternity-parfemovana-voda-pro-zeny/' },
+    { id:'p2', brand:'Armani', name:'Emporio Stronger With You Intensely',
+      annotation:'parfémovaná voda vzorek pro muže', volume:'1.2 ml',
+      forWho:'muze', subcategory:'panske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/armani/3614272231849_01__190130.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/armani/3614272231849_01__190130.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/armani/3614272225718_01-o__190118.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/armani/3614272225718_01-o__190118.jpg',
+      productCode:'VZRGIOM_VEDP04',
+      eanCode:'3614272231849',
+      masterUrl:'https://cz.dev.notino.app/armani/emporio-stronger-with-you-intensely-parfemovana-voda-pro-muze/' },
+    { id:'p3', brand:'Lancôme', name:'La vie est belle',
+      annotation:'parfémovaná voda vzorek pro ženy', volume:'1.2 ml',
+      forWho:'zeny', subcategory:'damske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lancome/3605533485477__180315.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/lancome/3605533485477__180315.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/lancome/3605533485477_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/lancome/3605533485477_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lancome/3605533286555_01-o__250312.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/lancome/3605533286555_01-o__250312.jpg',
+      productCode:'VZRLAMW_VEDP15',
+      eanCode:'3605533485477',
+      masterUrl:'https://cz.dev.notino.app/lancome/la-vie-est-belle-parfemovana-voda-pro-zeny/' },
+    { id:'p4', brand:'Prada', name:'Paradigme',
+      annotation:'parfémovaná voda pro muže', volume:'1.2 ml',
+      forWho:'muze', subcategory:'panske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/prada/3614274182927_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/prada/3614274182927_01-o.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/prada/3614274182927_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/prada/3614274182927_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/prada/3614274172997_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/prada/3614274172997_01-o.jpg',
+      productCode:'VZRPRAM_VEDP74',
+      eanCode:'3614274182927',
+      masterUrl:'https://cz.dev.notino.app/prada/paradigme-parfemovana-voda-plnitelna-pro-muze/' },
+    { id:'p5', brand:'Yves Saint Laurent', name:'Y',
+      annotation:'parfémovaná voda vzorek pro muže', volume:'1.2 ml',
+      forWho:'muze', subcategory:'panske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/yves-saint-laurent/3614272050631_01-o__181106.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/yves-saint-laurent/3614272050631_01-o__181106.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/yves-saint-laurent/3614272050631_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/yves-saint-laurent/3614272050631_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/yves-saint-laurent/9005803473663_01-o__181025.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/yves-saint-laurent/9005803473663_01-o__181025.jpg',
+      productCode:'VZRYSLM_VEDP35',
+      eanCode:'3614272050631',
+      masterUrl:'https://cz.dev.notino.app/yves-saint-laurent/y-parfemovana-voda-pro-muze/' },
+    { id:'p6', brand:'Yves Saint Laurent', name:'Libre',
+      annotation:'parfémovaná voda pro ženy', volume:'1,2 ml',
+      forWho:'zeny', subcategory:'damske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/yves-saint-laurent/3614272648500_01__190906.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/yves-saint-laurent/3614272648500_01__190906.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/yves-saint-laurent/3614272648500_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/yves-saint-laurent/3614272648500_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/yves-saint-laurent/3614272648425_1-o__190827.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/yves-saint-laurent/3614272648425_1-o__190827.jpg',
+      productCode:'VZRYSLW_VEDP17',
+      eanCode:'3614272648500',
+      masterUrl:'https://cz.dev.notino.app/yves-saint-laurent/libre-libre-parfemovana-voda-pro-zeny/' },
+    { id:'p7', brand:'CAROLINA HERRERA', name:'La Bomba',
+      annotation:'parfémovaná voda pro ženy', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'damske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/carolina-herrera/8411061110744_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/carolina-herrera/8411061110744_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/carolina-herrera/8411061077160_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/carolina-herrera/8411061077160_01-o.jpg',
+      productCode:'VZRLABW_VEDP01',
+      eanCode:'8411061110744',
+      masterUrl:'https://cz.dev.notino.app/carolina-herrera/la-bomba-parfemovana-voda-plnitelna-pro-zeny/' },
+    { id:'p8', brand:'Jean Paul Gaultier', name:'Gaultier Divine',
+      annotation:'parfémovaná voda pro ženy', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'damske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/jean-paul-gaultier/8435415076647_01-o__230721.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/jean-paul-gaultier/8435415076647_01-o__230721.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/jean-paul-gaultier/8435415076647_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/jean-paul-gaultier/8435415076647_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/jean-paul-gaultier/8435415076838_01-o__230828.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/jean-paul-gaultier/8435415076838_01-o__230828.jpg',
+      productCode:'VZRDIVW_VEDP02',
+      eanCode:'8435415076647',
+      masterUrl:'https://cz.dev.notino.app/jean-paul-gaultier/divine-parfemovana-voda-pro-zeny/' },
+    { id:'p9', brand:'I/ME', name:'MYSTIQUE',
+      annotation:'parfémovaná voda unisex', volume:'1.4 ml',
+      forWho:'unisex', subcategory:'unisex',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/ime/8058031971273_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/ime/8058031971273_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/ime/8058031970719_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/ime/8058031970719_01-o.jpg',
+      productCode:'VZRIMEU_VEDP05',
+      eanCode:'8058031971273',
+      masterUrl:'https://cz.dev.notino.app/i_me/perfumes-mystique-parfemovana-voda-unisex/' },
+    { id:'p10', brand:'Lanvin', name:'Éclat d\'Arpège',
+      annotation:'parfémovaná voda pro ženy', volume:'2 ml',
+      forWho:'zeny', subcategory:'damske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lanvin/3386460159524_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/lanvin/3386460159524_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lanvin/3386461515671_02-o__121112.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/lanvin/3386461515671_02-o__121112.jpg',
+      productCode:'VZRLAVW_VEDP01',
+      eanCode:'3386460159524',
+      masterUrl:'https://cz.dev.notino.app/lanvin/eclat-darpege-parfemovana-voda-pro-zeny/' },
+    { id:'p11', brand:'Rabanne', name:'1 Million Elixir',
+      annotation:'parfém pro muže', volume:'1.5 ml',
+      forWho:'muze', subcategory:'panske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/paco-rabanne/3349668604586_01-o__220426.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/paco-rabanne/3349668604586_01-o__220426.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/paco-rabanne/3349668604586_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/paco-rabanne/3349668604586_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/paco-rabanne/3349668600304_01-o__240702.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/paco-rabanne/3349668600304_01-o__240702.jpg',
+      productCode:'VZRPARM_VEDP01',
+      eanCode:'3349668604586',
+      masterUrl:'https://cz.dev.notino.app/paco-rabanne/1-million-elixir-parfem-pro-muze/' },
+    { id:'p12', brand:'Yves Saint Laurent', name:'Libre Intense',
+      annotation:'parfémovaná voda pro ženy', volume:'1.2 ml',
+      forWho:'zeny', subcategory:'damske',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/yves-saint-laurent/3614273069595_01__200824.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/yves-saint-laurent/3614273069595_01__200824.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/yves-saint-laurent/3614273069595_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/yves-saint-laurent/3614273069595_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/yves-saint-laurent/3614273069557_01-o__200722.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/yves-saint-laurent/3614273069557_01-o__200722.jpg',
+      productCode:'VZRYSLW_VEDP10',
+      eanCode:'3614273069595',
+      masterUrl:'https://cz.dev.notino.app/yves-saint-laurent/libre-intense-parfemovana-voda-pro-zeny/' },
+  ],
+
+  plet: [
+    { id:'pl1', brand:'CeraVe', name:'Cleansers Blemish Control Cleanser',
+      annotation:'čisticí gel proti nedokonalostem aknózní pleti', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'odliceni',
+      skinType:["mastná"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/cerave/3337875782333_01-o__260507.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/cerave/3337875784054_01-o__220802.jpg',
+      productCode:'VZRCEVV_VKCLG01',
+      eanCode:'3337875782333',
+      masterUrl:'https://www.notino.cz/cerave/cleansers-cistici-gel-proti-nedokonalostem-aknozni-pleti/',
+      searchTags:['cistici gel','akne','cervenky','nedokonalosti'],
+      skinConcerns:['acne','oily'],
+      benefits:['cleansing'],
+      ingredients:['ceramide']
+    },
+    { id:'pl2', brand:'Neutrogena', name:'Hydro Boost®',
+      annotation:'lehký hydratační fluid SPF 50', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/neutrogena/3574661801629_01-o__250613.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/neutrogena/3574661774664_01-o__250424.jpg',
+      productCode:'VZRNEUW_VPCR01',
+      eanCode:'3574661801629',
+      masterUrl:'https://www.notino.cz/neutrogena/hydro-boost-lehky-hydratacni-fluid-spf-50/',
+      searchTags:['hydratacni fluid','lehky','hydro boost','vsechny typy pleti','spf'],
+      skinConcerns:['dehydration'],
+      benefits:['hydration','spf'],
+      ingredients:['hyaluronic-acid']
+    },
+    { id:'pl3', brand:'Frudia', name:'Sun Ultra UV Shield',
+      annotation:'hydratační krém na opalování SPF 50+', volume:'2 g',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/frudia/8803348050735_01-o__251023.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/frudia/8803348039938_01-o__210629.jpg',
+      productCode:'VZRFRUG_VTRK02',
+      eanCode:'8803348050735',
+      masterUrl:'https://www.notino.cz/frudia/sun-ultra-uv-shield-hydratacni-krem-na-opalovani-spf-50/',
+      searchTags:['opalovaci krem','spf','hydratace','lehka textura'],
+      skinConcerns:['dehydration'],
+      benefits:['hydration','spf'],
+      ingredients:[]
+    },
+    { id:'pl4', brand:'CeraVe', name:'Moisturizers',
+      annotation:'hydratační péče pro normální a suchou pleť', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/cerave/3337875677301_01-o__260507.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/cerave/3337875597449_01-o__240624.jpg',
+      productCode:'VZRCEVW_VFCR01',
+      eanCode:'3337875677301',
+      masterUrl:'https://www.notino.cz/cerave/moisturizers-hydratacni-pece-pro-normalni-a-suchou-plet/',
+      searchTags:['hydratacni krem','sucha plet','normalni plet','krem','tlusta textura'],
+      skinConcerns:['dryness','barrier'],
+      benefits:['hydration','nourishing','barrier-repair'],
+      ingredients:['ceramide','hyaluronic-acid']
+    },
+    { id:'pl5', brand:'Uriage', name:'Bariéderm Cica-Cream with Copper-Zinc',
+      annotation:'reparativní krém s obsahem mědi a zinku s panthenolem', volume:'0.7 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/uriage/3661434011443_01-o__260331.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/uriage/3661434004742_01-o__230711.jpg',
+      productCode:'VZRURIU_VOSV01',
+      eanCode:'3661434011443',
+      masterUrl:'https://www.notino.cz/uriage/bariederm-cica-reparativni-krem-s-obsahem-medi-a-zinku/',
+      searchTags:['reparativni krem','koznni bariéra','panthenol','cica','podrázděná'],
+      skinConcerns:['dryness','barrier','sensitive'],
+      benefits:['barrier-repair','soothing','nourishing'],
+      ingredients:['panthenol','ceramide']
+    },
+    { id:'pl6', brand:'Uriage', name:'Roseliane CC Cream SPF 50+',
+      annotation:'CC krém proti začervenání pleti SPF 50+', volume:'odstín Light Tint 3 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/uriage/2800016700707_01-o__250124.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/uriage/3661434008511_01-o__250219.jpg',
+      productCode:'VZRURIW_VFCR04',
+      eanCode:'2800016700707',
+      masterUrl:'https://www.notino.cz/uriage/roseliane-cc-cream-spf-50-cc-krem-proti-zacervenani-pleti-spf-50/',
+      searchTags:['zarudnuti','citliva plet','cc krem','spf','zakryvaci'],
+      skinConcerns:['sensitive','redness'],
+      benefits:['spf','soothing'],
+      ingredients:[]
+    },
+    { id:'pl7', brand:'La Roche-Posay', name:'Anthelios Age Correct',
+      annotation:'denní ochranný krém proti stárnutí pleti SPF 50', volume:'2 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/la-roche-posay/3337875760966_01-o__260511.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/la-roche-posay/3337875761031_01-o__240619.jpg',
+      productCode:'VZRLRPW_VTHZ02',
+      eanCode:'3337875760966',
+      masterUrl:'https://www.notino.cz/la-roche-posay/anthelios-age-correct-denni-ochranny-krem-proti-starnuti-pleti-spf-50/',
+      searchTags:['spf','opalovaci krem','anti-aging','vrásek'],
+      skinConcerns:[],
+      benefits:['spf','anti-aging'],
+      ingredients:[]
+    },
+    { id:'pl8', brand:'La Roche-Posay', name:'Effaclar DUO (+M)',
+      annotation:'korekční obnovující péče proti nedokonalostem pleti a stopám po akné', volume:'2 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["mastná"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/la-roche-posay/3337875863858_01-o__260511.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/la-roche-posay/3337875863377_01-o__240619.jpg',
+      productCode:'VZRLRPM_VEPE08',
+      eanCode:'3337875863858',
+      masterUrl:'https://www.notino.cz/la-roche-posay/effaclar-duom-korekcni-obnovujici-pece-proti-nedokonalostem-pleti-a-stopam-po-akne/',
+      searchTags:['akne','nedokonalosti','mastna plet','pory'],
+      skinConcerns:['acne','oily'],
+      benefits:['cleansing'],
+      ingredients:['niacinamide']
+    },
+    { id:'pl9', brand:'Uriage', name:'Hyseac Cleansing Gel',
+      annotation:'jemný čisticí gel na obličej a tělo', volume:'8 ml',
+      forWho:'zeny', subcategory:'odliceni',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/uriage/3661434013515_01-o__241205.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/uriage/3661434006098_01-o__241213.jpg',
+      productCode:'VZRURIW_VECL21',
+      eanCode:'3661434013515',
+      masterUrl:'https://www.notino.cz/uriage/hyseac-cleansing-gel-jemny-cistici-gel-na-oblicej-a-telo/',
+      searchTags:['cistici gel','mastna plet','smisena plet','cisteni'],
+      skinConcerns:['oily'],
+      benefits:['cleansing'],
+      ingredients:[]
+    },
+    { id:'pl10', brand:'SKIN1004', name:'Madagascar Centella Light Cleansing Oil',
+      annotation:'čisticí a odličovací olej se zklidňujícím účinkem', volume:'2 ml',
+      forWho:'zeny', subcategory:'odliceni',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/skin1004/8809913831655_01-o__250721.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/skin1004/8809913830481_01-o__251127.jpg',
+      productCode:'VZRS04W_VFSR34',
+      eanCode:'8809913831655',
+      masterUrl:'https://www.notino.cz/skin1004/madagascar-centella-light-cleansing-oil-cistici-a-odlicovaci-olej-se-zklidnujicim-ucinkem/',
+      searchTags:['cistici olej','odlicovaci olej','jemne cisteni','citliva plet'],
+      skinConcerns:['sensitive'],
+      benefits:['cleansing','soothing'],
+      ingredients:['centella']
+    },
+    { id:'pl11', brand:'TIRTIR', name:'Hydro Boost Enzyme Powder Wash',
+      annotation:'enzymový peelingový pudr pro rozjasnění a vyhlazení pleti', volume:'1 g',
+      forWho:'zeny', subcategory:'odliceni',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/tirtir/8809928134369_01-o__251113.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/tirtir/8809928134352_01-o__241202.jpg',
+      productCode:'VZRTIRB_VQZW01',
+      eanCode:'8809928134369',
+      masterUrl:'https://www.notino.cz/tirtir/hydro-boost-enzyme-powder-wash-jemny-enzymaticky-peeling-pro-rozjasneni-a-vyhlazeni-pleti/',
+      searchTags:['enzymovy pudr','cisteni','peeling','jemny exfoliant'],
+      skinConcerns:[],
+      benefits:['cleansing'],
+      ingredients:[]
+    },
+    { id:'pl12', brand:'SKIN1004', name:'Madagascar Centella Ampoule',
+      annotation:'hydratační sérum pro zklidnění a posílení citlivé pleti', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá", "citlivá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/skin1004/8809913831730_01-o__241211.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/skin1004/8809576260601_01-o__220630.jpg',
+      productCode:'VZRS04W_VFSR13',
+      eanCode:'8809913831730',
+      masterUrl:'https://www.notino.cz/skin1004/madagascar-centella-ampoule-hydratacni-serum-pro-zklidneni-a-posileni-citlive-pleti/',
+      searchTags:['hydratacni serum','citliva plet','zklidneni','centella','serum'],
+      skinConcerns:['sensitive','dehydration'],
+      benefits:['hydration','soothing'],
+      ingredients:['centella']
+    },
+    { id:'pl13', brand:'Uriage', name:'Eau Thermale Serum',
+      annotation:'intenzivní hydratační sérum s kyselinou hyaluronovou', volume:'1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/uriage/2800018725418_01-o__230518.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/uriage/3661434009525_01-o__230412.jpg',
+      productCode:'VZRURIW_VFSR75',
+      eanCode:'2800018725418',
+      masterUrl:'https://www.notino.cz/uriage/eau-thermale-serum-intenzivni-hydratacni-serum-s-kyselinou-hyaluronovou/',
+      searchTags:['hydratacni serum','kyselina hyaluronova','intenzivni hydratace','serum'],
+      skinConcerns:['dehydration','dryness'],
+      benefits:['hydration'],
+      ingredients:['hyaluronic-acid']
+    },
+    { id:'pl14', brand:'La Roche-Posay', name:'Anthelios UV Air Serum Sunscreen',
+      annotation:'ochranné sérum pro všechny typy pleti', volume:'SPF 50+ 1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["smíšená"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/la-roche-posay/3337875932417_01-o__260511.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/la-roche-posay/3337875932349_01-o__260312.jpg',
+      productCode:'VZRLRPU_VPPG17',
+      eanCode:'3337875932417',
+      masterUrl:'https://www.notino.cz/la-roche-posay/anthelios-uv-air-serum-sunscreen-ochranne-serum-pro-vsechny-typy-pleti-7135972/',
+      searchTags:['spf','serum','ochrana','lehka textura'],
+      skinConcerns:[],
+      benefits:['spf'],
+      ingredients:[]
+    },
+    { id:'pl15', brand:'Frudia', name:'Sun What\'s Wrong?',
+      annotation:'hydratační krém na obličej SPF 50+', volume:'2 g',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/frudia/8803348051107_01-o__251023.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/frudia/8803348049692_01-o__240821.jpg',
+      productCode:'VZRFRUR_VBLI01',
+      eanCode:'8803348051107',
+      masterUrl:'https://www.notino.cz/frudia/sun-whats-wrong-hydratacni-krem-na-oblicej-spf-50/',
+      searchTags:['spf','hydratacni krem','opalování','vsechny typy pleti'],
+      skinConcerns:['dehydration'],
+      benefits:['hydration','spf'],
+      ingredients:[]
+    },
+    { id:'pl16', brand:'Lancôme', name:'Rénergie Collagen+ Lift-Xtend Cream',
+      annotation:'pleťový krém s kolagenem', volume:'1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lancome/4936968887765_01-o__260302.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lancome/4936968887734_01-o__260218.jpg',
+      productCode:'VZRLAMW_VFCR78',
+      eanCode:'4936968887765',
+      masterUrl:'https://www.notino.cz/lancome/renergie-collagen-lift-xtend-cream-pletovy-krem-s-kolagenem/',
+      searchTags:['hydratacni krem','kolagen','anti-aging','vyzivny krem','vlhkost'],
+      skinConcerns:['dryness'],
+      benefits:['hydration','nourishing','anti-aging'],
+      ingredients:['collagen']
+    },
+    { id:'pl17', brand:'Dr. Jart+', name:'Ceramidin™ Skin Barrier Moisturizing Cream',
+      annotation:'hydratační krém s ceramidy', volume:'1,5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/dr_jart/8809844993897_01-o__231027.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/dr_jart/8809844993101_01-o__230925.jpg',
+      productCode:'VZRDRJW_VFCR05',
+      eanCode:'8809844993897',
+      masterUrl:'https://www.notino.cz/dr-jart/ceramidin-skin-barrier-moisturizing-cream-hydratacni-krem-s-ceramidy/',
+      searchTags:['ceramidy','koznni bariéra','sucha plet','barrier repair','krem'],
+      skinConcerns:['dryness','barrier'],
+      benefits:['barrier-repair','hydration','nourishing'],
+      ingredients:['ceramide']
+    },
+    { id:'pl18', brand:'Uriage', name:'Xemose C8+ Anti-Itch Cleansing Oil',
+      annotation:'zklidňující čisticí olej pro suchou a ekzematickou pokožku', volume:'8 ml',
+      forWho:'zeny', subcategory:'odliceni',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/uriage/3661434017230_01-o__260102.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/uriage/3661434003370_01-o__250918.jpg',
+      productCode:'VZRURIL_VLJN04',
+      eanCode:'3661434017230',
+      masterUrl:'https://www.notino.cz/uriage/xemose-zklidnujici-cistici-olej-na-oblicej-a-telo/',
+      searchTags:['cistici olej','sucha plet','ekzem','intenzivni cisteni','atopicka plet'],
+      skinConcerns:['dryness','sensitive','barrier'],
+      benefits:['cleansing','soothing','nourishing'],
+      ingredients:['ceramide']
+    },
+    { id:'pl19', brand:'SKIN1004', name:'Madagascar Centella Ampoule Foam',
+      annotation:'krémová čisticí pěna pro citlivou pleť', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'odliceni',
+      skinType:["citlivá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/skin1004/8809913831679_01-o__250721.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/skin1004/8809576261127_01-o__230117.jpg',
+      productCode:'VZRS04W_VECL02',
+      eanCode:'8809913831679',
+      masterUrl:'https://www.notino.cz/skin1004/madagascar-centella-ampoule-foam-kremova-cistici-pena-pro-citlivou-plet/',
+      searchTags:['cistici pena','citliva plet','kremova pena'],
+      skinConcerns:['sensitive'],
+      benefits:['cleansing','soothing'],
+      ingredients:['centella']
+    },
+    { id:'pl20', brand:'Kiehl\'s', name:'Ultra Facial Cream',
+      annotation:'hydratační krém na obličej 24h', volume:'3 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kiehls/3605970276478_01__220325.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kiehls/3605970360757_01-o__230228.jpg',
+      productCode:'VZRKIEW_VFCR05',
+      eanCode:'3605970276478',
+      masterUrl:'https://www.notino.cz/kiehls/ultra-facial-cream-hydratacni-krem-na-oblicej-24h/',
+      searchTags:['hydratacni krem','vsechny typy pleti','krem','dlouhotrva hydratace'],
+      skinConcerns:['dryness','dehydration'],
+      benefits:['hydration'],
+      ingredients:['glycerin']
+    },
+    { id:'pl21', brand:'Estée Lauder', name:'DayWear Multi-Protection Anti-Oxidant Sheer Tint Release Moisturizer SPF 15',
+      annotation:'tónovací hydratační krém pro všechny typy pleti', volume:'SPF 15 1,5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá", "smíšená"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/estee-lauder/887167581159_01-o__220919.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/estee-lauder/027131799047_01-oo__130904.jpg',
+      productCode:'VZRESTW_VDCR68',
+      eanCode:'887167581159',
+      masterUrl:'https://www.notino.cz/estee-lauder/daywear-plus-denni-krem-pro-vsechny-typy-pleti/',
+      searchTags:['denni krem','hydratacni krem','spf','vsechny typy pleti'],
+      skinConcerns:['dehydration'],
+      benefits:['hydration','spf'],
+      ingredients:[]
+    },
+    { id:'pl22', brand:'Uriage', name:'Roseliane Visible Redness-Neutralizing Care',
+      annotation:'zklidňující krém pro citlivou pleť se sklonem ke zčervenání', volume:'3 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["citlivá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/uriage/2800010523159_01-o__250122.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/uriage/3661434023453_01-o__250307.jpg',
+      productCode:'VZRURIW_VCRM33',
+      eanCode:'2800010523159',
+      masterUrl:'https://www.notino.cz/uriage/roseliane-visible-redness-neutralizing-care-zklidnujici-krem-pro-citlivou-plet-se-sklonem-ke-zcervenani/',
+      searchTags:['zarudnuti','citliva plet','zklidnujici krem','podrázděná'],
+      skinConcerns:['sensitive','redness','dryness'],
+      benefits:['soothing','hydration'],
+      ingredients:[]
+    },
+    { id:'pl23', brand:'Lancôme', name:'Rénergie H.C.F. Triple Serum',
+      annotation:'pleťové sérum', volume:'pro ženy 3x0,3 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lancome/3614272987081_01-o__241202.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lancome/3614272860377_01-o__221108.jpg',
+      productCode:'VZRLAMW_VTSR10',
+      eanCode:'3614272987081',
+      masterUrl:'https://www.notino.cz/lancome/renergie-hcf-triple-serum-intenzivne-zpevnujici-serum-proti-vraskam/',
+      searchTags:['serum','anti-aging','pleťové sérum'],
+      skinConcerns:[],
+      benefits:['anti-aging','hydration'],
+      ingredients:['hyaluronic-acid']
+    },
+    { id:'pl24', brand:'WHAMISA', name:'Organic Flowers Toner Deep Rich',
+      annotation:'hydratační a vyživující tonikum pro suchou a podrážděnou pleť', volume:'2 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/whamisa/8594219883612_01-o__250807.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/whamisa/8809403814465_01-o__241112.jpg',
+      productCode:'VZRWHMW_VTON02',
+      eanCode:'8594219883612',
+      masterUrl:'https://www.notino.cz/whamisa/organic-flowers-toner-deep-rich-hydratacni-a-vyzivujici-tonikum-pro-suchou-a-podrazdenou-plet-7029362/',
+      searchTags:['hydratacni tonikum','organicky','sucha plet','vyzivy tonikum','prirodni'],
+      skinConcerns:['dryness','sensitive'],
+      benefits:['hydration','nourishing','soothing'],
+      ingredients:[]
+    },
+    { id:'pl25', brand:'CeraVe', name:'Moisturizers Lotion',
+      annotation:'hydratační mléko na tělo a obličej pro suchou až velmi suchou pokožku', volume:'7 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/cerave/3337875677325_01-o__260507.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/cerave/3337875597210_01-o__180608.jpg',
+      productCode:'VZRCEVV_VBCR01',
+      eanCode:'3337875677325',
+      masterUrl:'https://www.notino.cz/cerave/moisturizers-hydratacni-mleko-na-telo-a-oblicej-pro-suchou-az-velmi-suchou-pokozku/',
+      searchTags:['hydratacni mleko','sucha plet','vvery sucha plet','ceramidy'],
+      skinConcerns:['dryness','barrier'],
+      benefits:['hydration','barrier-repair'],
+      ingredients:['ceramide','hyaluronic-acid']
+    },
+    { id:'pl26', brand:'Estée Lauder', name:'Advanced Night Repair Eye Supercharged Gel-Creme Synchronized Multi-Recovery',
+      annotation:'regenerační oční krém s gelovou texturou', volume:'0.5 ml',
+      forWho:'zeny', subcategory:'odliceni',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/estee-lauder/887167588530_01-o__221102.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/estee-lauder/887167588509_01-o__220824.jpg',
+      productCode:'VZRESTW_VECR51',
+      eanCode:'887167588530',
+      masterUrl:'https://www.notino.cz/estee-lauder/advanced-night-repair-eye-supercharged-gel-creme-synchronized-multi-recovery-regeneracni-ocni-krem-s-gelovou-texturou/',
+      searchTags:['ocni krem','regenerace','nocni pece','ocni okolí'],
+      skinConcerns:['dehydration'],
+      benefits:['hydration','anti-aging'],
+      ingredients:['hyaluronic-acid']
+    },
+    { id:'pl27', brand:'SKIN1004', name:'Madagascar Centella Probio-Cica Intensive Ampoule',
+      annotation:'zklidňující sérum pro obnovu kožní bariéry', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/skin1004/8809913831631_01-o__241211.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/skin1004/8809576261752_01-o__230830.jpg',
+      productCode:'VZRS04W_VFSR15',
+      eanCode:'8809913831631',
+      masterUrl:'https://www.notino.cz/skin1004/madagascar-centella-probio-cica-intensive-ampoule-zklidnujici-serum-pro-obnovu-kozni-bariery/',
+      searchTags:['serum','koznni bariéra','citliva plet','obnova','cica'],
+      skinConcerns:['sensitive','barrier'],
+      benefits:['barrier-repair','soothing'],
+      ingredients:['centella']
+    },
+    { id:'pl28', brand:'Some By Mi', name:'Beta Panthenol Repair Cream',
+      annotation:'intenzivní hydratační a zklidňující krém pro regeneraci a obnovu pleti', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/some_by_mi/8809647393764_01-o__240322.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/some_by_mi/8809647392774_01-o__230720.jpg',
+      productCode:'VZRSOBW_VFCR04',
+      eanCode:'8809647393764',
+      masterUrl:'https://www.notino.cz/some-by-mi/beta-panthenol-repair-intenzivni-hydratacni-a-zklidnujici-krem-pro-regeneraci-a-obnovu-pleti/',
+      searchTags:['panthenol','zklidnujici krem','regenerace','obnova','sucha plet'],
+      skinConcerns:['dryness','sensitive','barrier'],
+      benefits:['soothing','hydration','barrier-repair','nourishing'],
+      ingredients:['panthenol']
+    },
+    { id:'pl29', brand:'Estée Lauder', name:'Advanced Night Repair Serum Synchronized Multi-Recovery Complex',
+      annotation:'protivráskové sérum', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/estee-lauder/887167517233_01-o__250825.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/estee-lauder/887167485488_01-o__221108.jpg',
+      productCode:'VZRESTW_KFSR01',
+      eanCode:'887167517233',
+      masterUrl:'https://www.notino.cz/estee-lauder/advanced-night-repair-nocni-serum-proti-vraskam/',
+      searchTags:['nocni serum','regenerace','anti-aging','hydratace'],
+      skinConcerns:['dehydration'],
+      benefits:['hydration','anti-aging'],
+      ingredients:['hyaluronic-acid']
+    },
+    { id:'pl30', brand:'Some By Mi', name:'AHA∙BHA∙PHA 30 Days Miracle Cream',
+      annotation:'multiaktivní krém se zklidňujícím účinkem', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/some_by_mi/8809647391067_01-o__250224.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/some_by_mi/8809326334224_01-o__240531.jpg',
+      productCode:'VZRSOBW_VFCR03',
+      eanCode:'8809647391067',
+      masterUrl:'https://www.notino.cz/some-by-mi/ahabhapha-30-days-miracle-multiaktivni-krem-se-zklidnujici-ucinkem/',
+      searchTags:['aha','bha','pha','kyseliny','exfoliant','akne','pory'],
+      skinConcerns:['acne','oily'],
+      benefits:['brightening'],
+      ingredients:['aha','bha','pha']
+    },
+    { id:'pl31', brand:'Erborian', name:'CC Crème Centella Asiatica',
+      annotation:'rozjasňující krém pro jednotný tón pleti SPF 25 malé balení', volume:'odstín Clair 1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/erborian/8809255780406_01-o__190523.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/erborian/8809255780260_01-o__260506.jpg',
+      productCode:'VZRERBW_VFCR25',
+      eanCode:'8809255780406',
+      masterUrl:'https://www.notino.cz/erborian/cc-cream-centella-asiatica-rozjasnujici-krem-pro-jednotny-ton-pleti-spf-25-velke-baleni/',
+      searchTags:['cc krem','spf','rozjasnovaci','tónovaci'],
+      skinConcerns:[],
+      benefits:['spf','brightening'],
+      ingredients:['centella']
+    },
+    { id:'pl32', brand:'KORIKA', name:'SuperFruits Dewy Moisture Serum',
+      annotation:'hydratační sérum na obličej', volume:'2 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/korika/8053689496765_01-o__250515.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/korika/8053689496291_01-o__250221.jpg',
+      productCode:'VZRKKRW_VSER70',
+      eanCode:'8053689496765',
+      masterUrl:'https://www.notino.cz/korika/superfruits-hydratacni-serum-na-oblicej/',
+      searchTags:['hydratacni serum','vyziva','dewy','serum','ovoce'],
+      skinConcerns:['dehydration'],
+      benefits:['hydration','nourishing'],
+      ingredients:[]
+    },
+    { id:'pl33', brand:'Vichy', name:'Liftactiv Pigment Specialist B3',
+      annotation:'intenzivní protivráskový krém proti pigmentovým skvrnám', volume:'SPF 50 1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/vichy/3337875832700_01-o__260507.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/vichy/3337875832724_01-o__250606.jpg',
+      productCode:'VZRVCHV_VFCR01',
+      eanCode:'3337875832700',
+      masterUrl:'https://www.notino.cz/vichy/liftactiv-b3-anti-dark-spots-intenzivni-protivraskovy-krem/',
+      searchTags:['spf','pigmentace','niacinamid','anti-aging'],
+      skinConcerns:[],
+      benefits:['spf','anti-aging','brightening'],
+      ingredients:['niacinamide']
+    },
+    { id:'pl34', brand:'Lancôme', name:'Rénergie SPF50 H.P.N. UVMUNE Cream',
+      annotation:'krém na obličej SPF 50', volume:'1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lancome/3614274417869_01-o__250403.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lancome/3614274420364_01-o__250415.jpg',
+      productCode:'VZRLAMW_VFCR65',
+      eanCode:'3614274417869',
+      masterUrl:'https://www.notino.cz/lancome/renergie-spf50-h-p-n-uvmune-cream-krem-na-oblicej-spf-50/',
+      searchTags:['krem','spf','hydratace','anti-aging','pleťový krém'],
+      skinConcerns:['dryness'],
+      benefits:['hydration','spf','anti-aging'],
+      ingredients:[]
+    },
+    { id:'pl35', brand:'Lancôme', name:'UV Expert Supra Screen Invisible',
+      annotation:'pleťové sérum', volume:'SPF 50+ 1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lancome/3614274162950_01-o__250704.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lancome/3614274162943_01-o__240410.jpg',
+      productCode:'VZRLAMW_VSCR05',
+      eanCode:'3614274162950',
+      masterUrl:'https://www.notino.cz/lancome/uv-expert-supra-screen-invisible-serum/',
+      searchTags:['spf','serum','lehka textura','ochrana'],
+      skinConcerns:[],
+      benefits:['spf'],
+      ingredients:[]
+    },
+    { id:'pl36', brand:'L’Oréal Paris', name:'Revitalift Laser',
+      annotation:'protivráskové sérum s peptidy', volume:'1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/loreal-paris/3600524193027_01-o__251015.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/loreal-paris/3600524197728_01-o__250124.jpg',
+      productCode:'VZRLORG_VSER01',
+      eanCode:'3600524193027',
+      masterUrl:'https://www.notino.cz/loreal-paris/revitalift-laser-protivraskove-serum-s-peptidy/',
+      searchTags:['serum','peptidy','anti-aging','vrasky','hyaluronova kyselina'],
+      skinConcerns:['dehydration'],
+      benefits:['anti-aging','hydration'],
+      ingredients:['hyaluronic-acid','peptides']
+    },
+    { id:'pl37', brand:'Avène', name:'Sun Ultra Fluid Invisible',
+      annotation:'lehký ochranný fluid SPF 50', volume:'2 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/avene/3282770392623_01-o__250217.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/avene/3282770392654_01-o__260218.jpg',
+      productCode:'VZRAVEW_VFCR26',
+      eanCode:'3282770392623',
+      masterUrl:'https://www.notino.cz/avene/sun-lehky-ochranny-fluid-spf-50/',
+      searchTags:['spf','citliva plet','ochrana','lehky fluid'],
+      skinConcerns:['sensitive'],
+      benefits:['spf','soothing'],
+      ingredients:[]
+    },
+    { id:'pl38', brand:'Vichy', name:'Minéral 89',
+      annotation:'posilující a vyplňující Hyaluron-Booster', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/vichy/3337875567169_01-o__210323.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/vichy/3337875543248_02-o__170801.jpg',
+      productCode:'VZRVCHW_VFSR03',
+      eanCode:'3337875567169',
+      masterUrl:'https://www.notino.cz/vichy/mineral-89-posilujici-a-hydratacni-pletove-serum-s-kyselinou-hyaluronovou/',
+      searchTags:['kyselina hyaluronova','posilujici','hydratace','serum','hyaluron'],
+      skinConcerns:['dryness','dehydration'],
+      benefits:['hydration','nourishing'],
+      ingredients:['hyaluronic-acid']
+    },
+    { id:'pl39', brand:'Nobilis Tilia', name:'Intenzivní péče',
+      annotation:'hyaluronové sérum s hydratačním účinkem', volume:'1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["suchá"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/nobilis_tilia/8595100297921_01__230112.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/nobilis_tilia/8596654001774_01__251013.jpg',
+      productCode:'VZRNBTW_VSER02',
+      eanCode:'8595100297921',
+      masterUrl:'https://www.notino.cz/nobilis-tilia/bylinne-extrakty-hyaluronove-serum-s-hydratacnim-ucinkem/',
+      searchTags:['hyaluronove serum','hydratacni serum','prirodni','intenzivni pece'],
+      skinConcerns:['dryness','dehydration'],
+      benefits:['hydration'],
+      ingredients:['hyaluronic-acid']
+    },
+    { id:'pl40', brand:'Vichy', name:'Capital Soleil UV-Age Daily',
+      annotation:'fluid proti stárnutí pleti SPF 50+', volume:'1 ml',
+      forWho:'zeny', subcategory:'pece-o-plet',
+      skinType:["normální"],
+      imageUrl:'https://cdn.notinoimg.com/list_2k/vichy/3337875771252_01-o__230601.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/vichy/3337875762298_01-o__210805.jpg',
+      productCode:'VZRVCHW_VFCR05',
+      eanCode:'3337875771252',
+      masterUrl:'https://www.notino.cz/vichy/capital-soleil-uv-age-daily-fluid-proti-starnuti-pleti-spf-50/',
+      searchTags:['spf','fluid','anti-aging','denni pece'],
+      skinConcerns:['dehydration'],
+      benefits:['spf','anti-aging','hydration'],
+      ingredients:['niacinamide']
+    },
+  ],
+  vlasy: [
+    { id:'v1', brand:'Matrix', name:'Food For Soft',
+      annotation:'hydratační šampon s kyselinou hyaluronovou', volume:'10 ml',
+      forWho:'unisex', subcategory:'sampony',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/matrix/3474637141967_01-o__230601.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/matrix/3474637141967_01-o__230601.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/matrix/3474637141929_01-o__230531.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/matrix/3474637141929_01-o__230531.jpg',
+      productCode:'VZRMTXW_VSHA58',
+      eanCode:'3474637141967',
+      masterUrl:'https://cz.dev.notino.app/matrix/total-results-high-amplify-conditioner-hydratacni-sampon-s-kyselinou-hyaluronovou/' },
+    { id:'v2', brand:'Kérastase', name:'Gloss Absolu Glaze Drops',
+      annotation:'vyživující olej na vlasy proti krepatění', volume:'3.5 ml',
+      forWho:'unisex', subcategory:'oleje',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kerastase/2800010691353_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/kerastase/2800010691353_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kerastase/3474637285012_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/kerastase/3474637285012_01-o.jpg',
+      productCode:'VZRKERW_KRGR16',
+      eanCode:'2800010691353',
+      masterUrl:'https://cz.dev.notino.app/kerastase/gloss-absolu-vyzivujici-olej-na-vlasy-proti-krepateni/' },
+    { id:'v3', brand:'Kérastase', name:'Genesis Bain Hydra-Fortifiant',
+      annotation:'šampon proti řídnutí a padání vlasů', volume:'10 ml',
+      forWho:'unisex', subcategory:'sampony',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kerastase/3474636857876_01-o__200219.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/kerastase/3474636857876_01-o__200219.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kerastase/3474636857814_01-o__191211.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/kerastase/3474636857814_01-o__191211.jpg',
+      productCode:'VZRKERW_KSHA11',
+      eanCode:'3474636857876',
+      masterUrl:'https://cz.dev.notino.app/kerastase/genesis-bain-hydra-fortifiant-posilujici-sampon-pro-slabe-vlasy-s-tendenci-vypadavat/' },
+    { id:'v4', brand:'Kérastase', name:'Blond Absolu Cicaflash',
+      annotation:'maska pro zesvětlené nebo melírované vlasy', volume:'15 ml',
+      forWho:'unisex', subcategory:'masky',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kerastase/3474636692484_01__190523.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/kerastase/3474636692484_01__190523.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kerastase/3474636692361_01-o__190307.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/kerastase/3474636692361_01-o__190307.jpg',
+      productCode:'VZRKERW_VSTL53',
+      eanCode:'3474636692484',
+      masterUrl:'https://cz.dev.notino.app/kerastase/blond-absolu-maska-pro-zesvetlene-nebo-melirovane-vlasy/' },
+    { id:'v5', brand:'Redken', name:'Acidic Bonding Concentrate',
+      annotation:'intenzivně regenerační kondicionér', volume:'10 ml',
+      forWho:'unisex', subcategory:'kondicionery',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/redken/30160996_01-o__240311.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/redken/30160996_01-o__240311.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/redken/884486456311_01-o__210312.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/redken/884486456311_01-o__210312.jpg',
+      productCode:'VZRREDW_VCON09',
+      eanCode:'30160996',
+      masterUrl:'https://cz.dev.notino.app/redken/acidic-bonding-concentrate-intenzivne-regeneracni-kondicioner/' },
+    { id:'v6', brand:'Kérastase', name:'Nutritive 8H Magic Night Serum',
+      annotation:'regenerační noční sérum s revitalizačním účinkem na vlasy', volume:'10 ml',
+      forWho:'unisex', subcategory:'oleje',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kerastase/3474637329167_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/kerastase/3474637329167_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kerastase/3474637155025_01__230426.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/kerastase/3474637155025_01__230426.jpg',
+      productCode:'VZRKERW_VOIL11',
+      eanCode:'3474637329167',
+      masterUrl:'https://cz.dev.notino.app/kerastase/nutritive-regeneracni-nocni-serum-s-revitalizacnim-ucinkem-na-vlasy/' },
+    { id:'v7', brand:'Matrix', name:'Food For Soft Oil Serum',
+      annotation:'olejové sérum s hydratačním účinkem', volume:'10 ml',
+      forWho:'unisex', subcategory:'oleje',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/matrix/3474637231804_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/matrix/3474637231804_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/matrix/3474637142001_01-o__230531.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/matrix/3474637142001_01-o__230531.jpg',
+      productCode:'VZRMTXW_KOIL02',
+      eanCode:'3474637231804',
+      masterUrl:'https://cz.dev.notino.app/matrix/food-for-soft-olejove-serum-s-hydratacnim-ucinkem/' },
+    { id:'v8', brand:'L’Oréal Professionnel', name:'Serie Expert Metal Detox',
+      annotation:'hloubkově čisticí šampon pro barvené a poškozené vlasy', volume:'10 ml',
+      forWho:'unisex', subcategory:'sampony',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/loreal-professionnel-paris/30164871_01-o__230616.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/loreal-professionnel-paris/30164871_01-o__230616.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/loreal-professionnel-paris/30158078_01-o__240312.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/loreal-professionnel-paris/30158078_01-o__240312.jpg',
+      productCode:'VZRLOPW_VSHA22',
+      eanCode:'30164871',
+      masterUrl:'https://cz.dev.notino.app/loreal-professionnel/serie-expert-metal-detox-hloubkove-cistici-sampon-po-barveni/' },
+    { id:'v9', brand:'Kérastase', name:'Elixir Ultime L\'huile Originale',
+      annotation:'vlasový olej pro všechny typy vlasů', volume:'2 ml',
+      forWho:'unisex', subcategory:'oleje',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kerastase/3474637215200_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/kerastase/3474637215200_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kerastase/3474637215125_01-o__240412.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/kerastase/3474637215125_01-o__240412.jpg',
+      productCode:'VZRKERW_VRGR51',
+      eanCode:'3474637215200',
+      masterUrl:'https://cz.dev.notino.app/kerastase/elixir-ultime-lhuile-originale-vlasovy-olej-pro-vsechny-typy-vlasu/' },
+    { id:'v10', brand:'Kérastase', name:'Curl Manifesto Bain Hydratation Douceur',
+      annotation:'vyživující šampon pro vlnité a kudrnaté vlasy', volume:'10 ml',
+      forWho:'unisex', subcategory:'sampony',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kerastase/3474636968657_01-o__210421.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/kerastase/3474636968657_01-o__210421.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kerastase/3474636968688_01-o__210408.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/kerastase/3474636968688_01-o__210408.jpg',
+      productCode:'VZRKERW_KSHA32',
+      eanCode:'3474636968657',
+      masterUrl:'https://cz.dev.notino.app/kerastase/curl-manifesto-bain-hydratation-douceur-vyzivujici-sampon-pro-vlnite-a-kudrnate-vlasy/' },
+    { id:'v11', brand:'Kérastase', name:'Gloss Absolu',
+      annotation:'šamponová lázeň pro lesk a hebkost vlasů', volume:'10 ml',
+      forWho:'unisex', subcategory:'sampony',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/kerastase/3474637303334_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/kerastase/3474637303334_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/kerastase/3474637308728_01.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/kerastase/3474637308728_01.jpg',
+      productCode:'VZRKERW_VSHA10',
+      eanCode:'3474637303334',
+      masterUrl:'https://cz.dev.notino.app/kerastase/gloss-absolu-samponova-lazen-pro-lesk-a-hebkost-vlasu/' },
+    { id:'v12', brand:'L’Oréal Professionnel', name:'Serie Expert Absolut Repair Molecular',
+      annotation:'hloubkově posilující maska na vlasy', volume:'15 ml',
+      forWho:'unisex', subcategory:'masky',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/loreal-professionnel-paris/3474637217860_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/loreal-professionnel-paris/3474637217860_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/loreal-professionnel-paris/3474637217891_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/loreal-professionnel-paris/3474637217891_01-o.jpg',
+      productCode:'VZRLOPW_VMSQ50',
+      eanCode:'3474637217860',
+      masterUrl:'https://cz.dev.notino.app/loreal-professionnel/serie-expert-absolut-repair-molecular-hloubkove-posilujici-maska-na-vlasy/' },
+  ],
+
+  liceni: [
+    { id:'l1', brand:'Lirene', name:'Magic',
+      annotation:'CC krém s hydratačním účinkem', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lirene/5900717765382_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/lirene/5900717765382_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lirene/5900717765351_01-o__230320.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/lirene/5900717765351_01-o__230320.jpg',
+      productCode:'VZRLINW_KFCC03',
+      eanCode:'5900717765382',
+      masterUrl:'https://cz.dev.notino.app/lirene/magic-cc-krem-s-hydratacnim-ucinkem/' },
+    { id:'l2', brand:'Estée Lauder', name:'Double Wear Stay-in-Place Makeup',
+      annotation:'dlouhotrvající make-up SPF 10', volume:'odstín 4N1 Shell Beige 1 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/estee-lauder/887167781306_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/estee-lauder/887167781306_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/estee-lauder/887167494077_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/estee-lauder/887167494077_01-o.jpg',
+      productCode:'VZRESTE_VKRB11',
+      eanCode:'887167781306',
+      masterUrl:'https://cz.dev.notino.app/estee-lauder/double-wear-stay-in-place-makeup-spf10-dlouhotrvajici-make-up-spf-10/' },
+    { id:'l3', brand:'Estée Lauder', name:'DayWear Multi-Protection Anti-Oxidant Sheer Tint Release Moisturizer SPF 15',
+      annotation:'tónovací hydratační krém pro všechny typy pleti', volume:'SPF 15 1,5 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/estee-lauder/887167581159_01-o__220919.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/estee-lauder/887167581159_01-o__220919.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/estee-lauder/027131799047_01-oo__130904.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/estee-lauder/027131799047_01-oo__130904.jpg',
+      productCode:'VZRESTW_VDCR68',
+      eanCode:'887167581159',
+      masterUrl:'https://cz.dev.notino.app/estee-lauder/daywear-plus-denni-krem-pro-vsechny-typy-pleti/' },
+    { id:'l4', brand:'Bobbi Brown', name:'Vitamin Enriched Face Base',
+      annotation:'vitamínová báze pod make-up', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/bobbi-brown/716170255019_01-o__210922.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/bobbi-brown/716170255019_01-o__210922.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/bobbi-brown/716170255019_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/bobbi-brown/716170255019_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/bobbi-brown/716170027456_01-o__200811.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/bobbi-brown/716170027456_01-o__200811.jpg',
+      productCode:'VZRBBRW_VFCR12',
+      eanCode:'716170255019',
+      masterUrl:'https://cz.dev.notino.app/bobbi-brown/face-care-rozjasnujici-a-hydratacni-krem-pod-make-up/' },
+    { id:'l5', brand:'MAC Cosmetics', name:'Fix+ Original Setting Spray',
+      annotation:'fixační sprej s hydratačním účinkem', volume:'2.5 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/mac_cosmetics/773602710706_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/mac_cosmetics/773602710706_01-o.jpg',
+      imageUrl2:'https://cdn.notinoimg.com/list_2k/mac_cosmetics/773602710706_02-o.jpg',
+      devImageUrl2:'https://cdn.dev.notino.app/list_2k/mac_cosmetics/773602710706_02-o.jpg',
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/mac_cosmetics/773602710683_01-o__240624.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/mac_cosmetics/773602710683_01-o__240624.jpg',
+      productCode:'VZRMACL_VKRY04',
+      eanCode:'773602710706',
+      masterUrl:'https://cz.dev.notino.app/mac-cosmetics/fix-multitasking-setting-spray-fixacni-sprej-s-hydratacnim-ucinkem/' },
+    { id:'l6', brand:'GOSH COPENHAGEN', name:'Catchy Eyes Allergy Certified',
+      annotation:'objemová řasenka pro citlivé oči', volume:'odstín Black 001 3 ml',
+      forWho:'zeny', subcategory:'oci',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/gosh/5711914193089_01-o__240415.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/gosh/5711914193089_01-o__240415.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/gosh/5711914175245_01-o__210930.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/gosh/5711914175245_01-o__210930.jpg',
+      productCode:'VZRGSHW_VMSC67',
+      eanCode:'5711914193089',
+      masterUrl:'https://cz.dev.notino.app/gosh/catchy-eyes-allergy-certified-objemova-rasenka-pro-citlive-oci/' },
+    { id:'l7', brand:'Lancôme', name:'Teint Idole Ultra Wear 24h',
+      annotation:'dlouhotrvající make-up SPF 35', volume:'odstín 315 C 1 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lancome/3614273794770_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/lancome/3614273794770_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lancome/3614273792493_01-o__230208.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/lancome/3614273792493_01-o__230208.jpg',
+      productCode:'VZRLAMW_VMUP97',
+      eanCode:'3614273794770',
+      masterUrl:'https://cz.dev.notino.app/lancome/teint-idole-ultra-wear-dlouhotrvajici-make-up-spf-35/' },
+    { id:'l8', brand:'Shiseido', name:'Revitalessence Skin Glow Primer',
+      annotation:'rozjasňující podkladová báze SPF 25', volume:'1 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/shiseido/194841085101_01.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/shiseido/194841085101_01.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/shiseido/729238212824_01.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/shiseido/729238212824_01.jpg',
+      productCode:'VZRSHIW_VPRI01',
+      eanCode:'194841085101',
+      masterUrl:'https://cz.dev.notino.app/shiseido/revitalessence-skin-glow-primer-rozjasnujici-podkladova-baze-spf-25/' },
+    { id:'l9', brand:'Bobbi Brown', name:'Vitamin Enriched Eye Base',
+      annotation:'hydratační oční krém s vitamíny B3, B5, B6 a B12', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'oci',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/bobbi-brown/716170215143_01-o__210922.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/bobbi-brown/716170215143_01-o__210922.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/bobbi-brown/716170215129_01-o__210127.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/bobbi-brown/716170215129_01-o__210127.jpg',
+      productCode:'VZRBBRW_VECR11',
+      eanCode:'716170215143',
+      masterUrl:'https://cz.dev.notino.app/bobbi-brown/vitamin-enriched-eye-base-hydratacni-ocni-krem-s-vitaminy/' },
+    { id:'l10', brand:'Lancôme', name:'Teint Idole Ultra Wear Care & Glow',
+      annotation:'rozjasňující hydratační make-up SPF 25', volume:'odstín 310N 1 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/lancome/3614273763165_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/lancome/3614273763165_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/lancome/3614273675826_01-o__220923.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/lancome/3614273675826_01-o__220923.jpg',
+      productCode:'VZRLAMW_VMKP44',
+      eanCode:'3614273763165',
+      masterUrl:'https://cz.dev.notino.app/lancome/teint-idole-ultra-wear-care-glow-rozjasnujici-hydratacni-make-up-spf-25/' },
+    { id:'l11', brand:'Estée Lauder', name:'Double Wear Stay-in-Place Makeup Mini',
+      annotation:'dlouhotrvající make-up SPF 10', volume:'odstín 2N2 Buff 1 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/estee-lauder/887167781641_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/estee-lauder/887167781641_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/estee-lauder/887167822313_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/estee-lauder/887167822313_01-o.jpg',
+      productCode:'VZRESTG_VITP01',
+      eanCode:'887167781641',
+      masterUrl:'https://cz.dev.notino.app/estee-lauder/double-wear-stay-in-place-makeup-spf10-dlouhotrvajici-make-up-spf-10-7119007/' },
+    { id:'l12', brand:'espoir', name:'Dewlike Jello Glowrizer',
+      annotation:'podkladová báze s gelovou texturou', volume:'1.5 ml',
+      forWho:'zeny', subcategory:'tvar',
+      imageUrl:'https://cdn.notinoimg.com/list_2k/espoir/8809563931330_01-o.jpg',
+      devImageUrl:'https://cdn.dev.notino.app/list_2k/espoir/8809563931330_01-o.jpg',
+      imageUrl2:null,
+      masterImageUrl:'https://cdn.notinoimg.com/order_2k/espoir/8809563948543_01-o.jpg',
+      devMasterImageUrl:'https://cdn.dev.notino.app/order_2k/espoir/8809563948543_01-o.jpg',
+      productCode:'VZREPOX_VPWD01',
+      eanCode:'8809563931330',
+      masterUrl:'https://cz.dev.notino.app/espoir/dewlike-jello-glowrizer-podkladova-baze-s-gelovou-texturou/' },
+  ],
+};
+
+
+/* ═══════════════════════════════════════════════════
+   STAV APLIKACE
+   ═══════════════════════════════════════════════════ */
+
+const S = {
+  cat: 'parfemy',
+  filters: { proKoho:[], znacka:[], podkat:[], typPleti:[] },
+  sort: SORT_DEFAULT,
+  sel: [],
+  pdpId: null,
+  search: '',
+};
+
+const MSG = {
+  addCta:     'Přidat vzorek',
+  removeCta:  'Odebrat',
+  maxReached: 'Není možné přidat další vzorek. Maximální počet vzorků je 5 kusů na jeden box.',
+  emptyBox:   'Zatím nemáš žádné vzorky.',
+  noResults:  'Žádné produkty neodpovídají zvoleným filtrům.',
+  filterClear:'Zrušit filtry',
+};
+
+const ORD = ['1.','2.','3.','4.','5.'];
+const DS  = { prokoho:[], znacka:[], podkat:[], typPleti:[], sort:SORT_DEFAULT, znackaQ:'' };
+const CHK = `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+/* ═══ HELPERS ═══ */
+function toast(msg, ms=2600){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),ms);
+}
+function popBadge(){
+  const b=document.getElementById('fabBadge');
+  b.classList.remove('pop');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),220);
+  }));
+}
+function makeFallbackHandler(devUrl) {
+  // Returns inline onerror string: public → dev → VIAL_PH
+  if (!devUrl) return 'this.src=VIAL_PH;this.onerror=null';
+  // Escape for use inside double-quoted attribute
+  const safe = devUrl.replace(/"/g, '&quot;');
+  return `if(this.dataset.tried){this.src=VIAL_PH;this.onerror=null}else{this.dataset.tried=1;this.src="${safe}"}`;
+}
+function cardImgHtml(p){
+  const devFb = makeFallbackHandler(p.devImageUrl);
+  return `<img class="main-img" src="${p.imageUrl}" alt="${p.name}" loading="lazy" onerror="${devFb}">`;
+}
+function thumbImgHtml(p){
+  const src=p.masterImageUrl||p.imageUrl2||p.imageUrl;
+  const devSrc=p.devMasterImageUrl||p.devImageUrl2||p.devImageUrl||null;
+  const devFb=makeFallbackHandler(devSrc);
+  return `<img src="${src}" alt="" loading="lazy" onerror="${devFb}">`;
+}
+function proKohoLabel(val){
+  const opts=CAT_PROKOHO[S.cat]||[];
+  return opts.find(o=>o.value===val)?.label||val;
+}
+function podkatLabel(val){
+  const opts=CAT_PODKAT[S.cat]||[];
+  return opts.find(o=>o.value===val)?.label||val;
+}
+function typPletiLabel(val){
+  return CAT_SKINTYPES.find(o=>o.value===val)?.label||val;
+}
+function catLabel(id){
+  return CATS.find(c=>c.id===id)?.label||id;
+}
+function getAllProducts(){
+  return PRODUCTS[S.cat]||[];
+}
+
+// Accent-insensitive normalization for search matching
+
+/* ─── Semantic Search Engine ──────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════
+   SÉMANTICKÝ SEARCH ENGINE – kategorie Pleť
+   Verze: v30
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Synonym/intent mapování ─────────────────────────────────── */
+// Normalizovaný výraz → pole [intent, váha]
+// Intent = konceptuální kategorie použitá při scoringu produktu
+const SEARCH_INTENTS = {
+  // DRY SKIN – hlavní intent
+  'sucha plet':          [['DRY',3]],
+  'sucha pokozka':       [['DRY',3]],
+  'suche':               [['DRY',2]],
+  'vysusena plet':       [['DRY',3]],
+  'vysusena':            [['DRY',2]],
+  'dehydratovana plet':  [['DRY',3],['HYDRATION',2]],
+  'dehydratovana':       [['DRY',3],['HYDRATION',2]],
+  'dehydratace':         [['DRY',2],['HYDRATION',2]],
+  'nedostatek hydratace':[['DRY',3],['HYDRATION',3]],
+  // SYMPTOMS
+  'pnuti':               [['DRY',3]],
+  'napnuta plet':        [['DRY',3]],
+  'supinky':             [['DRY',3]],
+  'supinateni':          [['DRY',2]],
+  'drsna plet':          [['DRY',2]],
+  'hruba textura':       [['DRY',2]],
+  'popraskaná plet':     [['DRY',3]],
+  'suche tváre':         [['DRY',2]],
+  'svědení':             [['DRY',1],['SENSITIVE',2]],
+  'zarudnuti':           [['SENSITIVE',3]],
+  'podrázděna plet':     [['SENSITIVE',2],['DRY',1]],
+  'komfort pleti':       [['DRY',2]],
+  'zklidneni':           [['SENSITIVE',2]],
+  'zklidnujici':         [['SENSITIVE',2]],
+  // HYDRATION
+  'hydratace':           [['HYDRATION',3]],
+  'hydratacni':          [['HYDRATION',3]],
+  'intenzivni hydratace':[['DRY',2],['HYDRATION',3]],
+  'hluboka hydratace':   [['DRY',2],['HYDRATION',3]],
+  'dlouhotrva hydratace':[['HYDRATION',3]],
+  'vlhkost':             [['HYDRATION',2]],
+  // BARRIER
+  'narusena kozni bariéra':[['BARRIER',3],['DRY',2]],
+  'oslabena bariéra':    [['BARRIER',3],['DRY',2]],
+  'obnova bariéry':      [['BARRIER',3]],
+  'skin barrier':        [['BARRIER',3]],
+  'barrier repair':      [['BARRIER',3]],
+  'posílení kozni bariéry':[['BARRIER',3]],
+  'regenerace':          [['BARRIER',2]],
+  'regeneracni':         [['BARRIER',2]],
+  'lipidova bariéra':    [['BARRIER',3],['DRY',2]],
+  'lipidy':              [['BARRIER',2]],
+  'bariéra':             [['BARRIER',2]],
+  // BENEFITS
+  'vyzivny krem':        [['NOURISHING',3],['DRY',2]],
+  'vyzivy':              [['NOURISHING',2]],
+  'vyzivujici':          [['NOURISHING',2]],
+  'bohatý krem':         [['NOURISHING',3],['DRY',2]],
+  'nocni pece':          [['NOURISHING',2],['HYDRATION',2]],
+  'denni krem':          [['HYDRATION',1]],
+  'pletovy krem':        [['HYDRATION',2]],
+  'serum pro suchou plet':[['DRY',3],['HYDRATION',2]],
+  'obnovujici':          [['BARRIER',2]],
+  'posilujici':          [['BARRIER',2]],
+  // INGREDIENTS
+  'kyselina hyaluronova':[['HYDRATION',3],['DRY',1]],
+  'hyaluronova kyselina':[['HYDRATION',3],['DRY',1]],
+  'hyaluronic acid':     [['HYDRATION',3]],
+  'hyaluron':            [['HYDRATION',2]],
+  'ceramidy':            [['BARRIER',3],['DRY',2]],
+  'ceramide':            [['BARRIER',3],['DRY',2]],
+  'glycerin':            [['HYDRATION',2],['DRY',1]],
+  'panthenol':           [['BARRIER',2],['SENSITIVE',2],['DRY',1]],
+  'squalane':            [['NOURISHING',3],['DRY',2]],
+  'skvalan':             [['NOURISHING',3],['DRY',2]],
+  'urea':                [['DRY',2],['HYDRATION',2]],
+  'aloe vera':           [['SENSITIVE',2],['HYDRATION',1]],
+  'niacinamid':          [['SENSITIVE',1]],
+  'peptidy':             [['NOURISHING',2]],
+  'kolagen':             [['NOURISHING',2],['DRY',1]],
+  'centella':            [['SENSITIVE',2]],
+  'cica':                [['SENSITIVE',2]],
+  // PRODUCT TYPES
+  'hydratacni krem':     [['HYDRATION',3],['DRY',1]],
+  'vyzivny krem':        [['NOURISHING',3],['DRY',2]],
+  'pletove serum':       [['HYDRATION',2]],
+  'hydratacni serum':    [['HYDRATION',3],['DRY',1]],
+  'cistici olej':        [['DRY',1]],
+  'jemny cistici gel':   [['SENSITIVE',1]],
+  // NEGATIVE SIGNALS (only used for dry-skin intent detection = penalty)
+  'matujici':            [['NEGATIVE_DRY',3]],
+  'zmatnujici':          [['NEGATIVE_DRY',3]],
+  'pro masnou plet':     [['NEGATIVE_DRY',3]],
+  'akne':                [['NEGATIVE_DRY',2]],
+  'anti-acne':           [['NEGATIVE_DRY',2]],
+  'oil control':         [['NEGATIVE_DRY',3]],
+  'pory':                [['NEGATIVE_DRY',2]],
+  'aha bha':             [['NEGATIVE_DRY',2]],
+};
+
+/* ── Concern → score mapping ─────────────────────────────────── */
+// How much score a product earns per active intent, based on its metadata
+function getIntentScoreForProduct(p, intent) {
+  const sc = p.skinConcerns  || [];
+  const be = p.benefits      || [];
+  const ig = p.ingredients   || [];
+  const st = p.skinType      || [];
+
+  if (intent === 'DRY') {
+    let s = 0;
+    if (sc.includes('dryness'))     s += 3;
+    if (sc.includes('dehydration')) s += 2;
+    if (sc.includes('barrier'))     s += 1;
+    if (st.includes('suchá'))       s += 2;
+    if (be.includes('nourishing'))  s += 1;
+    if (be.includes('hydration'))   s += 1;
+    // Penalty: oily/acne products
+    if (sc.includes('oily'))   s -= 4;
+    if (sc.includes('acne'))   s -= 4;
+    if (ig.includes('aha'))    s -= 3;
+    if (ig.includes('bha'))    s -= 3;
+    if (ig.includes('retinol'))s -= 2;
+    return s;
+  }
+  if (intent === 'HYDRATION') {
+    let s = 0;
+    if (be.includes('hydration'))    s += 3;
+    if (sc.includes('dehydration'))  s += 2;
+    if (sc.includes('dryness'))      s += 1;
+    if (ig.includes('hyaluronic-acid')) s += 2;
+    if (ig.includes('glycerin'))     s += 1;
+    if (sc.includes('oily'))         s -= 1;
+    return s;
+  }
+  if (intent === 'BARRIER') {
+    let s = 0;
+    if (be.includes('barrier-repair')) s += 3;
+    if (sc.includes('barrier'))        s += 2;
+    if (ig.includes('ceramide'))       s += 2;
+    if (ig.includes('panthenol'))      s += 1;
+    if (sc.includes('dryness'))        s += 1;
+    if (sc.includes('oily'))           s -= 1;
+    return s;
+  }
+  if (intent === 'SENSITIVE') {
+    let s = 0;
+    if (sc.includes('sensitive'))   s += 3;
+    if (sc.includes('redness'))     s += 2;
+    if (be.includes('soothing'))    s += 2;
+    if (ig.includes('centella'))    s += 1;
+    if (ig.includes('panthenol'))   s += 1;
+    return s;
+  }
+  if (intent === 'NOURISHING') {
+    let s = 0;
+    if (be.includes('nourishing'))  s += 3;
+    if (sc.includes('dryness'))     s += 1;
+    if (ig.includes('ceramide'))    s += 1;
+    if (ig.includes('hyaluronic-acid')) s += 1;
+    if (sc.includes('oily'))        s -= 1;
+    return s;
+  }
+  if (intent === 'NEGATIVE_DRY') {
+    // When user typed something about oily/acne, this boosts those products
+    let s = 0;
+    if (sc.includes('oily'))  s += 3;
+    if (sc.includes('acne'))  s += 3;
+    if (ig.includes('aha'))   s += 1;
+    if (ig.includes('bha'))   s += 1;
+    return s;
+  }
+  return 0;
+}
+
+/* ── Main scoring function ───────────────────────────────────── */
+function scoreProductSearch(p, normalizedQuery) {
+  if (!normalizedQuery || normalizedQuery.length < 2) return 0;
+
+  let score = 0;
+  const norm = normalizeSearchText;
+
+  // Build full text index for this product
+  const textParts = [
+    p.brand, p.name, p.annotation, p.volume,
+    ...(p.skinType    || []),
+    ...(p.searchTags  || []),
+    ...(p.skinConcerns|| []),
+    ...(p.benefits    || []),
+    ...(p.ingredients || []),
+  ].filter(Boolean);
+  const fullText = norm(textParts.join(' '));
+
+  // 1. Exact phrase match (highest priority)
+  if (fullText.includes(normalizedQuery)) {
+    score += 10;
+    // Extra boost if name/brand match
+    if (norm(p.name + ' ' + p.brand).includes(normalizedQuery)) score += 5;
+  }
+
+  // 2. Token-level match (query split into words)
+  const tokens = normalizedQuery.split(/\s+/).filter(t => t.length >= 3);
+  for (const token of tokens) {
+    if (fullText.includes(token)) score += 2;
+    // Partial match in name/brand gets extra
+    if (norm(p.name + ' ' + p.brand).includes(token)) score += 1;
+  }
+
+  // 3. Intent-based semantic scoring
+  // Detect which intents the query activates
+  const activeIntents = new Map(); // intent → accumulated weight
+  
+  // Check full query against synonym map
+  if (SEARCH_INTENTS[normalizedQuery]) {
+    for (const [intent, weight] of SEARCH_INTENTS[normalizedQuery]) {
+      activeIntents.set(intent, (activeIntents.get(intent) || 0) + weight);
+    }
+  }
+  // Check each token against synonym map
+  for (const token of tokens) {
+    if (SEARCH_INTENTS[token]) {
+      for (const [intent, weight] of SEARCH_INTENTS[token]) {
+        activeIntents.set(intent, (activeIntents.get(intent) || 0) + weight * 0.7);
+      }
+    }
+  }
+  // Check 2-gram combinations
+  for (let i = 0; i < tokens.length - 1; i++) {
+    const bigram = tokens[i] + ' ' + tokens[i+1];
+    if (SEARCH_INTENTS[bigram]) {
+      for (const [intent, weight] of SEARCH_INTENTS[bigram]) {
+        activeIntents.set(intent, (activeIntents.get(intent) || 0) + weight);
+      }
+    }
+  }
+
+  // Apply intent scores to product
+  for (const [intent, weight] of activeIntents) {
+    const intentScore = getIntentScoreForProduct(p, intent);
+    score += intentScore * weight;
+  }
+
+  return score;
+}
+
+/* ── Modified search section in getFiltered ─────────────────── */
+// REPLACES the original:
+//   if(q.length>=2){ l=l.filter(p=>{...hay.includes(q)...}); }
+// WITH:
+//   if(q.length>=2){ l = semanticSearchFilter(l, q); }
+
+function semanticSearchFilter(products, normalizedQuery) {
+  if (!normalizedQuery || normalizedQuery.length < 2) return products;
+  const scored = products
+    .map(p => ({ p, score: scoreProductSearch(p, normalizedQuery) }))
+    .filter(x => x.score > 0);
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map(x => x.p);
+}
+
+function normalizeSearchText(s){
+  return String(s).toLowerCase()
+    .replace(/á/g,'a').replace(/č/g,'c').replace(/ď/g,'d')
+    .replace(/é/g,'e').replace(/ě/g,'e').replace(/í/g,'i')
+    .replace(/ň/g,'n').replace(/ó/g,'o').replace(/ř/g,'r')
+    .replace(/š/g,'s').replace(/ť/g,'t').replace(/ú/g,'u')
+    .replace(/ů/g,'u').replace(/ý/g,'y').replace(/ž/g,'z');
+}
+
+/* ═══ FILTROVÁNÍ ═══ */
+function getFiltered(){
+  let l=[...getAllProducts()];
+  if(!l.length) return [];
+
+  if(S.filters.proKoho.length)
+    l=l.filter(p=>S.filters.proKoho.includes(p.forWho));
+  if(S.filters.znacka.length)
+    l=l.filter(p=>S.filters.znacka.includes(p.brand));
+  if(S.filters.podkat.length)
+    l=l.filter(p=>S.filters.podkat.includes(p.subcategory));
+  if(S.filters.typPleti.length)
+    l=l.filter(p=>(p.skinType||[]).some(t=>S.filters.typPleti.includes(t)));
+
+  // search — min 2 chars, runs after other filters
+  const q=normalizeSearchText(S.search.trim());
+  if(q.length>=2){ l=semanticSearchFilter(l,q); }
+
+  return l;
+}
+
+/* ═══ RENDER ═══ */
+function renderCatNav(){
+  document.getElementById('catNav').innerHTML=CATS.map(c=>
+    `<button class="cat${S.cat===c.id?' on':''}" data-cat="${c.id}">${c.label}</button>`
+  ).join('');
+}
+
+function renderFRow(){
+  const podkatOpts=CAT_PODKAT[S.cat]||[];
+  const showPodkat=podkatOpts.length>0;
+
+  const pills=[
+    { id:'znacka',    label:'Značka',        val:()=>S.filters.znacka.length?S.filters.znacka[0]:null },
+    { id:'razeni',    label:'Řazení',         val:()=>S.sort!==SORT_DEFAULT?SORT_OPTS.find(o=>o.value===S.sort)?.label:null },
+    ...(showPodkat?[{ id:'podkat',   label:'Podkategorie', val:()=>S.filters.podkat.length?podkatLabel(S.filters.podkat[0]):null }]:[]),
+    ...(S.cat==='plet'?[{ id:'typpleti', label:'Typ pleti',   val:()=>S.filters.typPleti.length?typPletiLabel(S.filters.typPleti[0]):null }]:[]),
+    { id:'prokoho',   label:'Pro koho?',      val:()=>S.filters.proKoho.length?proKohoLabel(S.filters.proKoho[0]):null },
+  ];
+
+  document.getElementById('fRow').innerHTML=pills.map(p=>{
+    const a=p.val();
+    if(a) return `<button class="fpill fpill--active" data-pill-open="${p.id}">${a}<span class="fpill-x" data-pill-clear="${p.id}">✕</span></button>`;
+    return `<button class="fpill" data-pill-open="${p.id}">${p.label}</button>`;
+  }).join('');
+}
+
+function renderSearch(){
+  const wrap=document.getElementById('searchWrap');
+  const inp=document.getElementById('searchInput');
+  const clr=document.getElementById('searchClear');
+  if(S.cat==='plet'){
+    wrap.classList.add('visible');
+    // sync input value to state (handles external resets)
+    if(inp.value!==S.search) inp.value=S.search;
+    clr.classList.toggle('visible',S.search.length>0);
+  } else {
+    wrap.classList.remove('visible');
+  }
+}
+function renderFab(){
+  document.getElementById('fabBadge').textContent=S.sel.length;
+}
+
+function renderGrid(){
+  const list=getFiltered();
+  const g=document.getElementById('grid');
+  const maxed=S.sel.length>=MAX;
+  document.getElementById('maxBanner').classList.toggle('show',maxed);
+
+  if(!list.length){
+    const hasData=getAllProducts().length>0;
+    const hasFilters=S.filters.proKoho.length||S.filters.znacka.length||S.filters.podkat.length||S.filters.typPleti.length||S.search.length;
+    const ttl  = !hasData?'Kategorie připravujeme':'Žádné výsledky';
+    const sub  = !hasData
+      ?`V kategorii ${catLabel(S.cat)} zatím nejsou dostupné vzorky.`
+      :MSG.noResults+' Zkus zrušit nebo změnit filtr.';
+    const btn  = !hasData
+      ?`<button class="empty-btn" data-recover="cat">Přejít na Parfémy</button>`
+      :`<button class="empty-btn" data-recover="all">${MSG.filterClear}</button>`;
+
+    g.innerHTML=`<div class="empty">
+      <div class="empty-ttl">${ttl}</div>
+      <div class="empty-sub">${sub}</div>
+      ${btn}
+    </div>`;
+    return;
+  }
+
+  g.innerHTML=list.map(p=>{
+    const isSel=S.sel.includes(p.id);
+    const isDis=!isSel&&maxed;
+    let cls='ccta',txt=MSG.addCta;
+    if(isSel){cls='ccta ccta--sel';txt=MSG.removeCta;}
+    else if(isDis) cls='ccta ccta--dis';
+
+    const thumbSrc = p.masterImageUrl || p.imageUrl2 || null;
+    const thumbDevSrc = p.devMasterImageUrl || p.devImageUrl2 || null;
+    const thumbHtml = thumbSrc
+      ? `<div class="cthumb"><img src="${thumbSrc}" alt="" loading="lazy" onerror="${makeFallbackHandler(thumbDevSrc)}"></div>`
+      : '';
+
+    return `<div class="card${isDis?' dis':''}" data-pid="${p.id}">
+      <div class="cimg" data-act="open-classic-pd" data-pid="${p.id}"><img class="main-img" src="${p.imageUrl}" alt="" loading="lazy" onerror="${makeFallbackHandler(p.devImageUrl)}">${thumbHtml}</div>
+      <div class="cbody">
+        <span class="cbrand" data-act="open-classic-pd" data-pid="${p.id}">${p.brand}</span>
+        <span class="cname" data-act="open-classic-pd" data-pid="${p.id}">${p.name}</span>
+        <span class="cvariant">${p.annotation}${p.volume?' · '+p.volume:''}</span>
+      </div>
+      <div class="cdetail-wrap">
+        <button class="cdetail" data-act="open-mini-pdp" data-pid="${p.id}">Zobrazit detail</button>
+      </div>
+      <div class="ccta-wrap">
+        <button class="${cls}" data-act="select" data-pid="${p.id}">${txt}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAll(){
+  renderCatNav();
+  renderFRow();
+  renderSearch();
+  renderGrid();
+  renderFab();
+  if(document.getElementById('summarySheet').classList.contains('open')) renderSummary();
+}
+
+/* ═══ DRAWER RENDERS ═══ */
+function renderZnacka(){
+  const brands=(CAT_BRANDS[S.cat]||[]).slice().sort((a,b)=>a.localeCompare(b,'cs'));
+  const q=DS.znackaQ.toLowerCase().trim();
+  const filtered=q?brands.filter(b=>b.toLowerCase().includes(q)):brands;
+
+  if(!filtered.length){
+    document.getElementById('drZnackaList').innerHTML=
+      `<div class="dr-search-empty">Žádná značka nenalezena pro „${DS.znackaQ}"</div>`;
+    document.getElementById('drZnackaIdx').innerHTML='';
+    return;
+  }
+
+  const groups={};
+  filtered.forEach(b=>{
+    const l=b[0].toUpperCase();
+    if(!groups[l]) groups[l]=[];
+    groups[l].push(b);
+  });
+  const letters=Object.keys(groups).sort();
+
+  let h='';
+  letters.forEach(l=>{
+    h+=`<div class="dr-alpha-hdr" id="za-${l}">${l}</div>`;
+    groups[l].forEach(b=>{
+      const on=DS.znacka.includes(b);
+      h+=`<div class="dr-brand-item${on?' on':''}" data-dr-brand="${b}">
+        <span class="dr-brand-item-label">${b}</span>
+        <div class="dr-check">${on?CHK:''}</div>
+      </div>`;
+    });
+  });
+  document.getElementById('drZnackaList').innerHTML=h;
+  document.getElementById('drZnackaIdx').innerHTML=q
+    ?''
+    :letters.map(l=>`<span class="dr-alpha-ltr" data-scroll-to="za-${l}">${l}</span>`).join('');
+}
+
+function renderProkoho(){
+  const opts=CAT_PROKOHO[S.cat]||[];
+  document.getElementById('drProkohoList').innerHTML=opts.map(o=>{
+    const on=DS.prokoho.includes(o.value);
+    return `<div class="dr-item${on?' on':''}" data-dr-prokoho="${o.value}">
+      <span class="dr-item-label">${o.label}</span>
+      <div class="dr-check">${on?CHK:''}</div>
+    </div>`;
+  }).join('');
+
+  const chips=DS.prokoho.map(v=>{
+    const lbl=proKohoLabel(v);
+    return `<span class="dr-chip">${lbl}<span class="dr-chip-x" data-rm-prokoho="${v}">✕</span></span>`;
+  }).join('');
+  const el=document.getElementById('drProkohoChips');
+  el.innerHTML=chips;
+  el.style.display=chips?'flex':'none';
+}
+
+function renderRazeni(){
+  document.getElementById('drRazeniList').innerHTML=SORT_OPTS.map(o=>{
+    const on=DS.sort===o.value;
+    return `<div class="dr-item${on?' on':''}" data-dr-razeni="${o.value}">
+      <span class="dr-item-label">${o.label}</span>
+      <div class="dr-check">${on?CHK:''}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderPodkat(){
+  const opts=CAT_PODKAT[S.cat]||[];
+  if(!opts.length){
+    document.getElementById('drPodkatList').innerHTML=
+      `<div class="dr-search-empty">Pro tuto kategorii nejsou k dispozici podkategorie.</div>`;
+    document.getElementById('drPodkatChips').style.display='none';
+    return;
+  }
+
+  document.getElementById('drPodkatList').innerHTML=opts.map(o=>{
+    const on=DS.podkat.includes(o.value);
+    return `<div class="dr-item${on?' on':''}" data-dr-podkat="${o.value}">
+      <span class="dr-item-label">${o.label}${o.count?` (${o.count})`:''}</span>
+      <div class="dr-check">${on?CHK:''}</div>
+    </div>`;
+  }).join('');
+
+  const chips=DS.podkat.map(v=>
+    `<span class="dr-chip">${podkatLabel(v)}<span class="dr-chip-x" data-rm-podkat="${v}">✕</span></span>`
+  ).join('');
+  const el=document.getElementById('drPodkatChips');
+  el.innerHTML=chips;
+  el.style.display=chips?'flex':'none';
+}
+
+function renderTypPleti(){
+  document.getElementById('drTypPletiList').innerHTML=CAT_SKINTYPES.map(o=>{
+    const on=DS.typPleti.includes(o.value);
+    return `<div class="dr-item${on?' on':''}" data-dr-typpleti="${o.value}">
+      <span class="dr-item-label">${o.label}</span>
+      <div class="dr-check">${on?CHK:''}</div>
+    </div>`;
+  }).join('');
+
+  const chips=DS.typPleti.map(v=>
+    `<span class="dr-chip">${typPletiLabel(v)}<span class="dr-chip-x" data-rm-typpleti="${v}">✕</span></span>`
+  ).join('');
+  const el=document.getElementById('drTypPletiChips');
+  el.innerHTML=chips;
+  el.style.display=chips?'flex':'none';
+}
+
+function renderSummary(){
+  const allProds=[...PRODUCTS.parfemy,...PRODUCTS.plet,...PRODUCTS.vlasy,...PRODUCTS.liceni,...(PRODUCTS.telo||[])];
+  const items=S.sel.map(id=>allProds.find(p=>p.id===id)).filter(Boolean);
+  let h='';
+
+  if(!items.length){
+    h=`<div class="sum-empty">
+      <div class="sum-empty-ico">📦</div>
+      <div class="sum-empty-txt">${MSG.emptyBox}<br>Přidej si až ${MAX} vzorků z nabídky.</div>
+    </div>`;
+  }
+
+  items.forEach(p=>{
+    h+=`<div class="sum-item">
+      <div class="sum-thumb">${thumbImgHtml(p)}</div>
+      <div class="sum-item-info">
+        <div class="sum-item-name">${p.brand} ${p.name}</div>
+        <div class="sum-item-var">${p.annotation}${p.volume?' · '+p.volume:''}</div>
+      </div>
+      <button class="sum-item-rm" data-sum-rm="${p.id}" aria-label="Odebrat ${p.name}">✕</button>
+    </div>`;
+  });
+
+  for(let i=0;i<MAX-items.length;i++){
+    h+=`<div class="sum-slot" data-close-sum="1">
+      <div class="sum-slot-circle">+</div>
+      <span class="sum-slot-label">Vyberte ${ORD[items.length+i]} vzorek</span>
+    </div>`;
+  }
+
+  document.getElementById('sumItems').innerHTML=h;
+  document.getElementById('sumBody').scrollTop=0;
+}
+
+/* ─── Mini PDP helpers (v34) ─────────────────────────────────── */
+// PROTOTYPE COPY ONLY – texty jsou simulované pro UX testování,
+// nejde o finální produktové claimy ani schválené marketingové texty.
+
+const INGREDIENT_LABELS = {
+  'hyaluronic-acid':'Kyselina hyaluronová','ceramide':'Ceramidy',
+  'centella':'Centella','niacinamide':'Niacinamid','panthenol':'Panthenol',
+  'peptides':'Peptidy','collagen':'Kolagen','squalane':'Skvalan',
+  'glycerin':'Glycerin','aha':'AHA kyseliny','bha':'BHA kyseliny','pha':'PHA kyseliny'
+};
+
+/* Main content generator — returns structured prototype copy */
+function getMiniPdpContent(p) {
+  const sc  = p.skinConcerns || [];
+  const be  = p.benefits     || [];
+  const ig  = p.ingredients  || [];
+  const ann = (p.annotation  || '').toLowerCase();
+  const nm  = (p.name        || '').toLowerCase();
+
+  // Ingredient chips — only from verified metadata
+  const ingLabels = ig.map(i => INGREDIENT_LABELS[i]).filter(Boolean);
+
+  // ── DETECT INTENT ─────────────────────────────────────────────────────────
+  // Priority: cleansing → SPF → brightening → acne/oily → sensitive/redness
+  //           → barrier → dryness/dehydration → hydration → fallback
+
+  const isCleansing   = be.includes('cleansing') || /čist|odlič|pěn|gel.*čist|micel/.test(ann);
+  const isSpf         = be.includes('spf') || ig.includes('spf') || /\bspf\b|ochran.*slun|opalov/.test(ann);
+  const isBrightening = be.includes('brightening') || /rozjasnění|pigment|tón pleti|sjednocen|aha|bha/.test(ann) ||
+                        sc.includes('acne') && ig.some(i=>['aha','bha','pha'].includes(i));
+  const isAcneOily    = (sc.includes('acne') || sc.includes('oily')) && !isBrightening;
+  const isSensitive   = sc.includes('sensitive') || sc.includes('redness') || /citliv|zklidn|začervenání|zklidňující/.test(ann);
+  const isBarrier     = sc.includes('barrier') || be.includes('barrier-repair') || /bariér|reparativní|cica|ceramid/.test(ann);
+  const isDry         = sc.includes('dryness') || /suchou|suchos|pnutí|šupinky|drsn/.test(ann);
+  const isDehydrated  = sc.includes('dehydration') || /dehydrat|nedostatek vlhkosti/.test(ann);
+  const isHydration   = be.includes('hydration') || /hydrat|hyaluron|vlhkost/.test(ann);
+  const isNourishing  = be.includes('nourishing') || /výživ|bohat|výživn/.test(ann);
+  const isAntiAge     = be.includes('anti-aging') || /antiage|anti-age|vrásk|peptid|kolagen/.test(ann);
+
+  // ── BUILD CONTENT ─────────────────────────────────────────────────────────
+  if (isCleansing) return {
+    concernTitle: 'Každodenní čištění bez pocitu vysušení',
+    whyTry: 'Vzorek pomůže vyzkoušet, jestli vám čisticí produkt vyhovuje texturou, pocitem po použití a tím, jak zanechá pleť po umytí.',
+    verify:  'Všimněte si, jak pleť působí bezprostředně po umytí – jestli je pohodlná, nebo naopak stažená.',
+    tags: ['Čištění', ...( isSensitive?['Citlivá pleť']:[]), ...( sc.includes('oily')||sc.includes('acne')?['Mastná pleť']:[] )],
+    ingredients: ingLabels
+  };
+
+  if (isSpf) return {
+    concernTitle: 'SPF ochrana během dne',
+    whyTry: 'Vzorek ochranné péče pomůže ověřit texturu, finiš po nanesení a to, jestli se produkt dobře nosí pod make-up nebo jako samostatný krok.',
+    verify:  'Sledujte finiš pleti po nanesení – jestli působí přirozeně, matně nebo s lehkým leskem.',
+    tags: ['SPF ochrana', ...( isSensitive?['Citlivá pleť']:[]), ...(isHydration?['Hydratace']:[]) ],
+    ingredients: ingLabels
+  };
+
+  if (isAcneOily) return {
+    concernTitle: 'Nedokonalosti a mastnější pleť',
+    whyTry: 'Vzorek je vhodný pro pleť se sklonem k nedokonalostem nebo přebytečnému lesku. Pomůže ověřit, jestli produkt sedí do vaší rutiny bez pocitu přetížení pleti.',
+    verify:  'Sledujte, jak se pleť chová během dne – jestli působí svěže a bez přebytečného lesku.',
+    tags: ['Mastná pleť', 'Nedokonalosti', ...( sc.includes('acne')?['Akné']:[] ), ...( isSensitive?['Citlivá pleť']:[] )],
+    ingredients: ingLabels
+  };
+
+  if (isBrightening) return {
+    concernTitle: 'Rozjasnění a sjednocení tónu pleti',
+    whyTry: 'Vzorek pomůže vyzkoušet, jestli produkt zlepšuje jas a vyrovnanost tónu pleti tak, jak potřebujete.',
+    verify:  'Všimněte si, jak pleti přibývá jas a jestli vám textura produktu vyhovuje.',
+    tags: ['Rozjasnění', ...(isHydration?['Hydratace']:[]), ...(sc.includes('oily')?['Mastná pleť']:[])],
+    ingredients: ingLabels
+  };
+
+  if (isSensitive && !isBarrier && !isDry) return {
+    concernTitle: 'Citlivost a začervenání pleti',
+    whyTry: 'Vzorek péče zaměřené na citlivou pleť pomůže ověřit, jak produkt reaguje s vaší pletí – jestli ji zklidňuje nebo naopak dráždí.',
+    verify:  'Sledujte, jak se pleť cítí po nanesení – jestli je klidnější, nebo reaguje.',
+    tags: ['Citlivá pleť', 'Zklidnění', ...(isBarrier?['Kožní bariéra']:[]), ...(isHydration?['Hydratace']:[])],
+    ingredients: ingLabels
+  };
+
+  if (isBarrier) return {
+    concernTitle: 'Oslabená kožní bariéra',
+    whyTry: 'Vzorek pomůže vyzkoušet péči zaměřenou na obnovu a posílení kožní bariéry. Hodí se pro pleť, která se cítí oslabená, reaguje na změny prostředí nebo ztrácí komfort.',
+    verify:  'Sledujte pocit pleti v průběhu dne – jestli se cítí odolnější a pohodlnější.',
+    tags: ['Kožní bariéra', 'Obnova bariéry', ...(isSensitive?['Citlivá pleť']:[]), ...(isDry?['Suchá pleť']:[]), ...(isHydration?['Hydratace']:[])],
+    ingredients: ingLabels
+  };
+
+  if (isDry || isDehydrated) return {
+    concernTitle: isDry ? 'Suchost a pnutí pleti' : 'Dehydratace a ztráta komfortu',
+    whyTry: isDry
+      ? 'Hydratační péče pro pleť, která působí napjatě, drsně nebo ztrácí komfort během dne. Ve vzorku snadno ověříte texturu a pocit po nanesení.'
+      : 'Lehká nebo intenzivnější hydratace pro pleť, která se cítí dehydratovaná a postrádá komfort. Vzorek pomůže ověřit, jestli vám produkt sedí.',
+    verify:  'Všimněte si pocitu pleti po nanesení – jestli se cítí okamžitě pohodlněji a jak dlouho tento pocit vydrží.',
+    tags: [isDry?'Suchá pleť':'Dehydratace', 'Hydratace', ...(isNourishing?['Výživa']:[]), ...(isBarrier?['Kožní bariéra']:[]), ...(isSensitive?['Citlivá pleť']:[])],
+    ingredients: ingLabels
+  };
+
+  if (isHydration || isNourishing) return {
+    concernTitle: isNourishing ? 'Výživa a komfort pleti' : 'Hydratace a každodenní komfort',
+    whyTry: 'Vzorek pleťové péče zaměřený na hydrataci a komfort. Hodí se pro rychlé vyzkoušení textury a pocitu na pleti před nákupem plného balení.',
+    verify:  'Sledujte, jak pleti přibývá komfort a jestli textura vyhovuje vašim preferencím.',
+    tags: [isNourishing?'Výživa':'Hydratace', ...(isBarrier?['Kožní bariéra']:[]), ...(isSensitive?['Citlivá pleť']:[])],
+    ingredients: ingLabels
+  };
+
+  if (isAntiAge) return {
+    concernTitle: 'Anti-age péče a vitalita pleti',
+    whyTry: 'Vzorek péče podporující vitalitu a mladistvý vzhled pleti. Vyzkoušejte texturu a pocit po nanesení dříve, než investujete do plného balení.',
+    verify:  'Sledujte, jak pleť reaguje na produkt a jestli vám textura a pocit při nošení vyhovuje.',
+    tags: ['Anti-age péče', ...(isHydration?['Hydratace']:[]), ...(isNourishing?['Výživa']:[])],
+    ingredients: ingLabels
+  };
+
+  // Fallback
+  return {
+    concernTitle: 'Každodenní péče o pleť',
+    whyTry: 'Vzorek pleťové péče pro vyzkoušení textury a pocitu na pleti před nákupem plného balení.',
+    verify:  'Sledujte, jak pleť reaguje a jestli vám produkt vyhovuje v každodenní rutině.',
+    tags: [...(isHydration?['Hydratace']:[]), ...(isSensitive?['Citlivá pleť']:[])],
+    ingredients: ingLabels
+  };
+}
+
+function renderPdp(id){
+  const allProds=[...PRODUCTS.parfemy,...PRODUCTS.plet,...PRODUCTS.vlasy,...PRODUCTS.liceni,...(PRODUCTS.telo||[])];
+  const p=allProds.find(x=>x.id===id);
+  if(!p) return;
+
+  const isSel=S.sel.includes(id);
+  const maxed=S.sel.length>=MAX;
+
+  // Category label
+  let pCatLabel='Vzorek';
+  for(const [cid,prods] of Object.entries(PRODUCTS)){
+    if(prods.find(x=>x.id===id)){ pCatLabel=catLabel(cid); break; }
+  }
+
+  document.getElementById('pdpSheetTitle').textContent=pCatLabel;
+  document.getElementById('pdpImg').innerHTML=
+    `<img src="${p.imageUrl}" alt="${p.name}" onerror="${makeFallbackHandler(p.devImageUrl)}">`;
+
+  // Rich prototype content (generated from product metadata)
+  const c = getMiniPdpContent(p);
+
+  // "Řeší hlavně" block
+  const concernHtml = `
+    <div class="pdp-concern">
+      <div class="pdp-concern-lbl">Řeší hlavně</div>
+      <div class="pdp-concern-title">${c.concernTitle}</div>
+    </div>`;
+
+  // "Proč by vám mohl sedět"
+  const whyHtml = `
+    <div class="pdp-why">
+      <div class="pdp-why-lbl">Proč by vám mohl sedět</div>
+      <div class="pdp-why-text">${c.whyTry}</div>
+    </div>`;
+
+  // "Co můžete ve vzorku ověřit"
+  const verifyHtml = `
+    <div class="pdp-verify">
+      <div class="pdp-verify-lbl">Co ve vzorku ověřit</div>
+      <div class="pdp-verify-text">${c.verify}</div>
+    </div>`;
+
+  // Dedup tags, max 6
+  const tags = [...new Set(c.tags)].filter(Boolean).slice(0,6);
+  const tagsHtml = tags.length
+    ? `<div class="pdp-section">
+        <div class="pdp-section-lbl">Vhodné pro</div>
+        <div class="pdp-chips">${tags.map(t=>`<span class="pdp-chip">${t}</span>`).join('')}</div>
+      </div>`
+    : '';
+
+  // Ingredients — only from metadata, never invented
+  const ings = [...new Set(c.ingredients)].filter(Boolean);
+  const ingsHtml = ings.length
+    ? `<div class="pdp-section">
+        <div class="pdp-section-lbl">Klíčové složky</div>
+        <div class="pdp-chips">${ings.map(i=>`<span class="pdp-chip pdp-chip--ing">${i}</span>`).join('')}</div>
+      </div>`
+    : '';
+
+  document.getElementById('pdpBody').innerHTML=`
+    <span class="pdp-cat">${pCatLabel}</span>
+    <div class="pdp-brand">${p.brand}</div>
+    <div class="pdp-name">${p.name}</div>
+    <div class="pdp-var">${p.annotation}${p.volume?' · '+p.volume:''}</div>
+    ${concernHtml}
+    ${whyHtml}
+    ${verifyHtml}
+    ${tagsHtml}
+    ${ingsHtml}
+  `;
+
+  const cta=document.getElementById('pdpCta');
+  const ds=document.getElementById('pdpDesel');
+
+  if(isSel){
+    cta.textContent='✓ Přidáno';
+    cta.className='pdp-cta sel';
+    ds.className='pdp-desel show';
+  } else {
+    cta.textContent=maxed?`Box je plný (${MAX}/${MAX})`:MSG.addCta;
+    cta.className=maxed?'pdp-cta full':'pdp-cta';
+    ds.className='pdp-desel';
+  }
+}
+
+/* ═══ SHEETS ═══ */
+function openSheet(id){document.getElementById(id).classList.add('open');document.getElementById('bd').classList.add('show');}
+function closeSheet(id){document.getElementById(id).classList.remove('open');if(!document.querySelector('.bsh.open'))document.getElementById('bd').classList.remove('show');}
+function closeAll(){document.querySelectorAll('.bsh').forEach(s=>s.classList.remove('open'));document.getElementById('bd').classList.remove('show');}
+
+function openPillDrawer(pid){
+  if(pid==='znacka'){DS.znacka=[...S.filters.znacka];DS.znackaQ='';document.getElementById('drZnackaSearch').value='';renderZnacka();openSheet('drZnacka');}
+  else if(pid==='prokoho'){DS.prokoho=[...S.filters.proKoho];renderProkoho();openSheet('drProkoho');}
+  else if(pid==='razeni'){DS.sort=S.sort;renderRazeni();openSheet('drRazeni');}
+  else if(pid==='podkat'){DS.podkat=[...S.filters.podkat];renderPodkat();openSheet('drPodkat');}
+  else if(pid==='typpleti'){DS.typPleti=[...S.filters.typPleti];renderTypPleti();openSheet('drTypPleti');}
+}
+
+function clearPillFilter(pid){
+  if(pid==='znacka')    S.filters.znacka=[];
+  else if(pid==='prokoho')  S.filters.proKoho=[];
+  else if(pid==='razeni')   S.sort=SORT_DEFAULT;
+  else if(pid==='podkat')   S.filters.podkat=[];
+  else if(pid==='typpleti') S.filters.typPleti=[];
+  // note: individual pill ✕ clears only that filter; search is preserved
+  // "Zrušit filtry" (recovery) clears everything including search
+  renderAll();
+}
+
+/* ═══ SELECTION ═══ */
+function selectP(id){
+  if(S.sel.includes(id)||S.sel.length>=MAX){
+    document.getElementById('maxBanner').classList.add('show');
+    setTimeout(()=>document.getElementById('maxBanner').classList.remove('show'),3500);
+    return;
+  }
+  S.sel.push(id);
+  popBadge();
+  renderAll();
+}
+
+function deselectP(id){
+  S.sel=S.sel.filter(x=>x!==id);
+  renderAll();
+  if(S.pdpId===id) renderPdp(id);
+}
+
+/* ═══ CLASSIC PD + TRACKING (v32 intent test) ═══ */
+window.discoveryBoxClickStats = { miniPdpClicks: 0, classicPdClicks: 0, events: [] };
+
+function trackProductIntent(type, p) {
+  const stat = window.discoveryBoxClickStats;
+  if (type === 'miniPdp') stat.miniPdpClicks++;
+  else if (type === 'classicPd') stat.classicPdClicks++;
+  const entry = { type, productId: p.id, category: S.cat, brand: p.brand, name: p.name, timestamp: new Date().toISOString() };
+  stat.events.push(entry);
+  try {
+    const stored = JSON.parse(localStorage.getItem('dbClickStats') || '{"miniPdpClicks":0,"classicPdClicks":0,"events":[]}');
+    if (type === 'miniPdp') stored.miniPdpClicks++;
+    else if (type === 'classicPd') stored.classicPdClicks++;
+    stored.events.push(entry);
+    localStorage.setItem('dbClickStats', JSON.stringify(stored));
+  } catch(e) {}
+  console.log('[DiscoveryBox intent]', type, entry);
+}
+
+function openClassicPd(id) {
+  const prods = getAllProducts();
+  const p = prods.find(x => x.id === id);
+  if (!p) return;
+  trackProductIntent('classicPd', p);
+  document.getElementById('classicPdSheetTitle').textContent = 'Produktový detail';
+  document.getElementById('classicPdName').textContent = p.brand + ' – ' + p.name;
+  document.getElementById('classicPdNote').textContent =
+    'Toto je produktový detail produktu ' + p.brand + ' ' + p.name +
+    '. V rámci tohoto prototypu není klasický produktový detail funkční.';
+  openSheet('classicPdSheet');
+}
+
+/* ═══ NAVIGATION HELPER ═══ */
+function goToDiscoveryHome(){
+  closeAll();
+
+  S.cat='parfemy';
+  S.filters={proKoho:[],znacka:[],podkat:[],typPleti:[]};
+  S.sort=SORT_DEFAULT;
+  S.search='';
+
+  if(typeof DS!=='undefined'){
+    DS.prokoho=[];DS.znacka=[];DS.podkat=[];DS.typPleti=[];DS.sort=SORT_DEFAULT;
+  }
+
+  const searchInput=document.getElementById('searchInput');
+  if(searchInput) searchInput.value='';
+  const searchClear=document.getElementById('searchClear');
+  if(searchClear) searchClear.classList.remove('visible');
+
+  renderAll();
+
+  requestAnimationFrame(()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+    const app=document.getElementById('app');
+    if(app&&typeof app.scrollTo==='function') app.scrollTo({top:0,behavior:'smooth'});
+  });
+  // S.sel intentionally preserved
+}
+
+/* ═══ EVENTS ═══ */
+document.addEventListener('click',function(e){
+  const t=e.target;
+
+  if(t.closest('#hdrBack')||t.closest('.hdr-title')){goToDiscoveryHome();return;}
+  if(t.closest('#fab')){renderSummary();openSheet('summarySheet');return;}
+
+  const pc=t.closest('[data-pill-clear]');
+  if(pc){e.stopPropagation();clearPillFilter(pc.dataset.pillClear);return;}
+
+  const po=t.closest('[data-pill-open]');
+  if(po){openPillDrawer(po.dataset.pillOpen);return;}
+
+  // značka drawer
+  const bi=t.closest('[data-dr-brand]');
+  if(bi){const b=bi.dataset.drBrand;const i=DS.znacka.indexOf(b);i>=0?DS.znacka.splice(i,1):DS.znacka.push(b);renderZnacka();return;}
+  const al=t.closest('[data-scroll-to]');
+  if(al){const el=document.getElementById(al.dataset.scrollTo);if(el){const list=document.getElementById('drZnackaList');list.scrollTo({top:el.offsetTop,behavior:'smooth'});}return;}
+  if(t.id==='drZnackaReset'){DS.znacka=[];renderZnacka();return;}
+  if(t.id==='drZnackaApply'){S.filters.znacka=[...DS.znacka];closeSheet('drZnacka');renderAll();return;}
+
+  // pro koho drawer
+  const ph=t.closest('[data-dr-prokoho]');
+  if(ph){const v=ph.dataset.drProkoho;const i=DS.prokoho.indexOf(v);i>=0?DS.prokoho.splice(i,1):DS.prokoho.push(v);renderProkoho();return;}
+  const rph=t.closest('[data-rm-prokoho]');
+  if(rph){DS.prokoho=DS.prokoho.filter(v=>v!==rph.dataset.rmProkoho);renderProkoho();return;}
+  if(t.id==='drProkohoReset'){DS.prokoho=[];renderProkoho();return;}
+  if(t.id==='drProkohoApply'){S.filters.proKoho=[...DS.prokoho];closeSheet('drProkoho');renderAll();return;}
+
+  // řazení
+  const ri=t.closest('[data-dr-razeni]');
+  if(ri){DS.sort=parseInt(ri.dataset.drRazeni,10);S.sort=DS.sort;closeSheet('drRazeni');renderAll();return;}
+  if(t.id==='drRazeniReset'){DS.sort=SORT_DEFAULT;S.sort=SORT_DEFAULT;closeSheet('drRazeni');renderAll();return;}
+
+  // podkategorie drawer
+  const pki=t.closest('[data-dr-podkat]');
+  if(pki){const v=pki.dataset.drPodkat;const i=DS.podkat.indexOf(v);i>=0?DS.podkat.splice(i,1):DS.podkat.push(v);renderPodkat();return;}
+  const rpk=t.closest('[data-rm-podkat]');
+  if(rpk){DS.podkat=DS.podkat.filter(v=>v!==rpk.dataset.rmPodkat);renderPodkat();return;}
+  if(t.id==='drPodkatReset'){DS.podkat=[];renderPodkat();return;}
+  if(t.id==='drPodkatApply'){S.filters.podkat=[...DS.podkat];closeSheet('drPodkat');renderAll();return;}
+
+  // typ pleti drawer
+  const tpi=t.closest('[data-dr-typpleti]');
+  if(tpi){const v=tpi.dataset.drTyppleti;const i=DS.typPleti.indexOf(v);i>=0?DS.typPleti.splice(i,1):DS.typPleti.push(v);renderTypPleti();return;}
+  const rtp=t.closest('[data-rm-typpleti]');
+  if(rtp){DS.typPleti=DS.typPleti.filter(v=>v!==rtp.dataset.rmTyppleti);renderTypPleti();return;}
+  if(t.id==='drTypPletiReset'){DS.typPleti=[];renderTypPleti();return;}
+  if(t.id==='drTypPletiApply'){S.filters.typPleti=[...DS.typPleti];closeSheet('drTypPleti');renderAll();return;}
+
+  // summary
+  if(t.id==='closeSummary'){closeSheet('summarySheet');return;}
+  if(t.closest('[data-close-sum]')){closeSheet('summarySheet');return;}
+  const sr=t.closest('[data-sum-rm]');
+  if(sr){deselectP(sr.dataset.sumRm);return;}
+  if(t.id==='sumCtaBtn'){toast('Prototyp: objednávka není součástí tohoto testu.');return;}
+
+  // category tab
+  const ca=t.closest('[data-cat]');
+  if(ca&&!ca.closest('.bsh')){
+    S.cat=ca.dataset.cat;
+    S.filters={proKoho:[],znacka:[],podkat:[],typPleti:[]};
+    S.sort=SORT_DEFAULT;
+    S.search='';
+    renderAll();return;
+  }
+
+  // card CTA – select
+  const sb=t.closest('[data-act="select"]');
+  if(sb){e.stopPropagation();const id=sb.dataset.pid;S.sel.includes(id)?deselectP(id):selectP(id);return;}
+
+  // card – open mini PDP (Zobrazit detail button)
+  const mb=t.closest('[data-act="open-mini-pdp"]');
+  if(mb){e.stopPropagation();const id=mb.dataset.pid;
+    const prods=getAllProducts();const p=prods.find(x=>x.id===id);if(p)trackProductIntent('miniPdp',p);
+    S.pdpId=id;renderPdp(id);openSheet('pdpSheet');return;}
+
+  // card – open classic PD placeholder (image / brand / name)
+  const cpd=t.closest('[data-act="open-classic-pd"]');
+  if(cpd){e.stopPropagation();openClassicPd(cpd.dataset.pid);return;}
+
+  // PDP controls
+  if(t.id==='closePdp'){closeSheet('pdpSheet');return;}
+  if(t.id==='closeClassicPd'||t.id==='classicPdBack'){closeSheet('classicPdSheet');return;}
+  if(t.id==='pdpCta'){if(S.pdpId&&!S.sel.includes(S.pdpId)&&S.sel.length<MAX){selectP(S.pdpId);renderPdp(S.pdpId);}return;}
+  if(t.id==='pdpDesel'){if(S.pdpId) deselectP(S.pdpId);return;}
+
+  // empty state recovery
+  const rc=t.closest('[data-recover]');
+  if(rc){
+    if(rc.dataset.recover==='cat') S.cat='parfemy'; // no-data state: go to Parfémy
+    // data-recover="all": keep current category, clear all filters + search
+    S.filters={proKoho:[],znacka:[],podkat:[],typPleti:[]};
+    S.sort=SORT_DEFAULT;
+    S.search='';
+    renderAll();return;
+  }
+
+  // backdrop
+  if(t.id==='bd') closeAll();
+});
+
+document.getElementById('drZnackaSearch').addEventListener('input',function(){
+  DS.znackaQ=this.value;renderZnacka();
+});
+
+document.getElementById('searchInput').addEventListener('input',function(){
+  S.search=this.value;
+  document.getElementById('searchClear').classList.toggle('visible',this.value.length>0);
+  renderGrid();
+});
+
+document.getElementById('searchClear').addEventListener('click',function(){
+  S.search='';
+  const inp=document.getElementById('searchInput');
+  inp.value='';
+  inp.focus();
+  this.classList.remove('visible');
+  renderGrid();
+});
+
+/* ═══ START ═══ */
+renderAll();
+</script>
+
+
+</body></html>
